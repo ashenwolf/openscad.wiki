@@ -38,4 +38,7 @@ OpenSCAD looks for and saves resources to various paths. This is an overview.
 # Misc Resources
 
 * GUI preferences
+   * Posix:
+   * Windows: 
+   * Mac OS X: $HOME/Library/Preferences/org.openscad.OpenSCAD.plist
 * backups: [DocumentsPath]/OpenSCAD/backups
