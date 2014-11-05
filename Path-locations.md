@@ -10,6 +10,9 @@ OpenSCAD looks for and saves resources to various paths. This is an overview.
 # Per platform roots
 
 * ResourcesPath
+   * Posix: 
+   * Mac OS X: OpenSCAD.app/Contents/Resources
+   * Windows: 
 * DocumentsPath
    * Posix: $HOME/.local/share
    * Mac OS X: [NSDocumentDirectory], typically $HOME/Documents
