@@ -29,7 +29,7 @@ OpenSCAD looks for and saves resources to various paths. This is an overview.
 
 # User Resources
 
-* libraries: $OPENSCADPATH, [DocumentsPath]/libraries
+* libraries: $OPENSCADPATH, [DocumentsPath]/OpenSCAD/libraries
 * fonts
    * $HOME/.fonts
 * render color schemes: [UserConfigPath]/color-schemes/render
@@ -38,4 +38,4 @@ OpenSCAD looks for and saves resources to various paths. This is an overview.
 # Misc Resources
 
 * GUI preferences
-* backups: [DocumentsPath]/backups
+* backups: [DocumentsPath]/OpenSCAD/backups
