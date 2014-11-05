@@ -17,7 +17,7 @@ OpenSCAD looks for and saves resources to various paths. This is an overview.
    * Windows Vista->: [CSIDL_PERSONAL], typically C:\users\username\documents
 * UserConfigPath
    * Posix: $XDG_CONFIG_HOME/OpenSCAD or $HOME/.config/OpenSCAD
-   * Mac: 
+   * Mac: [NSApplicationSupportDirectory], typically $HOME/Library/Application Support/OpenSCAD
    * Windows: [CSIDL_LOCAL_APPDATA], typically C:\Documents and Settings\username\Local Settings\Application Data
 
 # Read-only Resources
