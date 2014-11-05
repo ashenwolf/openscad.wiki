@@ -8,7 +8,7 @@ OpenSCAD looks for and saves resources to various paths. This is an overview.
 
 # Per platform roots
 
-* RESOURCESPATH
+* ResourcesPath
 * DocumentsPath
    * Posix: $HOME/.local/share
    * Mac OS X: [NSDocumentDirectory], typically $HOME/Documents
@@ -21,20 +21,20 @@ OpenSCAD looks for and saves resources to various paths. This is an overview.
 
 # Read-only Resources
 
-* libraries: $RESOURCESPATH/libraries
-* fonts: $RESOURCESPATH/fonts
-* render color schemes: $RESOURCESPATH/color-schemes/render
-* editor color schemes: $RESOURCESPATH/color-schemes/editor
+* libraries: [ResourcesPath]/libraries
+* fonts: [ResourcesPath]/fonts
+* render color schemes: [ResourcesPath]/color-schemes/render
+* editor color schemes: [ResourcesPath]/color-schemes/editor
 
 # User Resources
 
-* libraries: $DOCUMENTSPATH/libraries
+* libraries: [DocumentsPath]/libraries
 * fonts
    * $HOME/.fonts
-* render color schemes: $USERCONFIGPATH/color-schemes/render
-* editor color schemes: $USERCONFIGPATH/color-schemes/editor
+* render color schemes: [UserConfigPath]/color-schemes/render
+* editor color schemes: [UserConfigPath]/color-schemes/editor
 
 # Misc Resources
 
 * GUI preferences
-* backups: $DOCUMENTPATHS/backups
+* backups: [DocumentsPath]/backups
