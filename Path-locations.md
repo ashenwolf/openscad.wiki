@@ -37,7 +37,7 @@ OpenSCAD looks for and saves resources to various paths. This is an overview.
 
 # Misc Resources
 
-* GUI preferences
+* GUI preferences (Uses QSettings):
    * Posix:
    * Windows: 
    * Mac OS X: $HOME/Library/Preferences/org.openscad.OpenSCAD.plist
