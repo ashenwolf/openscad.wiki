@@ -5,6 +5,7 @@ OpenSCAD looks for and saves resources to various paths. This is an overview.
 * HOME
 * XDG_CONFIG_HOME
 * OPENSCAD_FONT_PATH
+* OPENSCADPATH
 
 # Per platform roots
 
@@ -28,7 +29,7 @@ OpenSCAD looks for and saves resources to various paths. This is an overview.
 
 # User Resources
 
-* libraries: [DocumentsPath]/libraries
+* libraries: $OPENSCADPATH, [DocumentsPath]/libraries
 * fonts
    * $HOME/.fonts
 * render color schemes: [UserConfigPath]/color-schemes/render
