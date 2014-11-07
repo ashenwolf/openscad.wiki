@@ -40,4 +40,4 @@ Easy
 Known libraries:
 * libdxfrw - http://sourceforge.net/projects/libdxfrw/
 * DxfLib - http://www.ribbonsoft.com/de/what-is-dxflib
-
+* Dime - https://bitbucket.org/Coin3D/dime
