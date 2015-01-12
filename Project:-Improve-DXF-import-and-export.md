@@ -41,3 +41,4 @@ Known libraries:
 * libdxfrw - http://sourceforge.net/projects/libdxfrw/
 * DxfLib - http://www.ribbonsoft.com/de/what-is-dxflib
 * Dime - https://bitbucket.org/Coin3D/dime
+* BRL-CAD - see http://sourceforge.net/p/brlcad/code/HEAD/tree/brlcad/trunk/src/conv/dxf/ also there's currently a project going on to provide file-formats/converters as separate library
