@@ -25,7 +25,7 @@
   * [CC-BY-SA]
   * http://www.thingiverse.com/thing:212041/
 
-* Customizable cristalline structure
+* Customizable crystalline structure
   * by jgrisolia (http://www.thingiverse.com/jgrisolia/designs)
   * [CC-BY-SA]
   * http://www.thingiverse.com/thing:210542
