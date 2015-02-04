@@ -16,8 +16,6 @@ This is work in progress. Feel free to contribute!
 
 ### [[OEP1:-Generalized-extrusion-module]]
 
-### [[List Comprehensions]]
-
 ### [[List and Array operations]]
 
 ### [[Multi-material support]]
