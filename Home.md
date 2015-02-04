@@ -22,7 +22,6 @@ This is work in progress. Feel free to contribute!
 
 ## Geometry features
 ### Line and point geometries
-### Text primitives (https://github.com/openscad/openscad/pull/633)
 
 # New functionality
 
