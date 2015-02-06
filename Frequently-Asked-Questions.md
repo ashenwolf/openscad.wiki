@@ -8,6 +8,9 @@
   * [Why is my imported STL file only showing up with F5 but not F6?](#why-is-my-imported-stl-file-only-showing-up-with-f5-but-not-f6)
 * [Language](#language)
   * [Why am I getting an error when writing a = a + 1?](#why-am-i-getting-an-error-when-writing-a--a--1)
+* [Errors](#errors)
+  * [Why am I getting "no top level geometry to render"?](#why-am-i-getting-no-top-level-geometry-to-render)
+  * [Why are the error line numbers wrong?](#why-are-the-error-line-numbers-wrong)
 
 # Frequently Asked Questions
 
