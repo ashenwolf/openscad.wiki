@@ -3,6 +3,8 @@
 
 ### What are those strange flickering artifacts in the preview?
 
+[[images/OpenSCAD-z-fighting.png]]
+
 This is typically caused by differencing objects that share one or more faces, e.g.:
 ```
 difference() {
@@ -16,6 +18,8 @@ In most cases the final render will be fine, but it's recommended to make the cu
 See also: https://en.wikipedia.org/wiki/Z-fighting
 
 ### Some parts of the model are not rendered correctly (e.g. holes)
+
+[[images/OpenSCAD-convexity.png]]
 
 This can happen when using features like `linear_extrude()` or when importing objects. The complexity of the objects is not known. For more complex objects, the `convexity` parameter can be used to specify the value. Note that higher values will cause a slowdown in preview.
 
