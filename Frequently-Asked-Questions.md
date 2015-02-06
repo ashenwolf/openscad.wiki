@@ -67,6 +67,19 @@ becomes: `A-C-E + A-C-F + A-D-E + A-D-F + B-C-E + B-C-F + B-D-E + B-D-F`
 
 All combinations have to be rendered, which can take some time, especially on older GPUs, and especially on low-end Intel GPUs.
 
+## Import
+
+### Why is my imported STL file only showing up with F5 but not F6?
+
+This is mostly caused by bad STL files, the best bet is to verify the STL file in a tool like Blender MeshLab or NetFabb and fix the issues. In essence the model needs to be manifold to be processed in OpenSCAD.
+
+The reason for the model still showing up in preview mode is that there is no real geometry calculation going on yet. The preview simply draws the triangles from the STL.
+
+There is one specific issue that causes problems called "Zero faces" (meaning the STL contains triangles with zero area because all 3 points are on one line) which are currently not handled well in OpenSCAD.
+This can be fixed in MeshLab using `Filters -> Cleaning and Repairing -> Remove T-Vertices by Edge-Flip`. Set the Ratio to a very high value (e.g. 1000000), otherwise it's possible the model gets distorted.
+
+See also http://wiki.blender.org/index.php/Extensions:2.6/Py/Scripts/Modeling/PrintToolbox
+
 ## Language
 
 ### Why am I getting an error when writing a = a + 1?
