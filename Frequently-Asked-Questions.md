@@ -124,3 +124,9 @@ The easiest way to solve this type of issues is to highlight the objects using t
 **Importing broken STL files**
 
 See [Why is my imported STL file only showing up with F5 but not F6?](#why-is-my-imported-stl-file-only-showing-up-with-f5-but-not-f6))
+
+### Why are the error line numbers wrong?
+
+That is a limitation/bug in the current parser that handles `include<>` basically as copy&paste of content. In some cases it's possible to work around the issue by placing the `include<>` statements at the end of the file.
+
+When depending on libraries, it's recommended to use `use<>` instead which does not have that problem and also automatically inhibits any top-level geometry of that file (which might be there as demo for the library).
