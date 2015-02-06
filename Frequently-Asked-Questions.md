@@ -17,7 +17,7 @@ In most cases the final render will be fine, but it's recommended to make the cu
 
 See also: https://en.wikipedia.org/wiki/Z-fighting
 
-### Some parts of the model are not rendered correctly (e.g. holes)
+### Why are some parts (e.g. holes) of the model not rendered correctly?
 
 [[images/OpenSCAD-convexity.png]]
 
@@ -56,3 +56,22 @@ becomes: `A-B-D + A-B-E + A-C-D + A-C-E`
 becomes: `A-C-E + A-C-F + A-D-E + A-D-F + B-C-E + B-C-F + B-D-E + B-D-F`
 
 All combinations have to be rendered, which can take some time, especially on older GPUs, and especially on low-end Intel GPUs.
+
+## Language
+
+### Why am I getting an error when writing a = a + 1?
+
+http://forum.openscad.org/A-A-1-tp11385p11411.html
+
+First of all, the question “why” we have these “limitations” will become more clear once we start better exploiting the opportunities.
+
+* We need a “reduce” function to help collecting information depending on a list of input. Recursion is fine, but people tend to struggle with it and we could offer some help.
+* We should probable disallow any attempt of reassignment, to make it more clear what’s going on. The only real reason we partially allow it is to allow cmd-line variable overrides.
+
+To help think about things:
+* Imagine every expression in OpenCAD being executed in parallel. Any dependency of existing expressions must be made explicit by hierarchical grouping. This will kill the idea of iterating in order to accumulate information.
+* In terms of functions: Imagine a function expression being something you’d type into a spreadsheet cell. Not totally mappable, but it might help framing it.
+
+Now, we _could_ add all kinds of sugar to help people apply their existing programming problem solving skills. Question is more if it really helps us, secondary who will spearhead the design of such language extensions, as we currently don’t really have attachment for these ideas on the dev team.
+
+If you think about the OpenSCAD language as something similar to HTML, but for 3D modeling, you’d still have a need for various programs generating code in this language (similar to the plethora of HTML generators out there). There exist a number of tools for helping with OpenSCAD code generation from existing programming languages (python, ruby, C++, haskell, clojure off the top of my head) and there are tools offering Javascript interfaces for similar purposes (OpenJSCAD, CoffeeSCAD). Until we have a really good reason to do so in OpenSCAD proper, and a really good candidate for which language to support, I think it’s better to keep these things separate. 
