@@ -100,3 +100,27 @@ To help think about things:
 Now, we _could_ add all kinds of sugar to help people apply their existing programming problem solving skills. Question is more if it really helps us, secondary who will spearhead the design of such language extensions, as we currently don’t really have attachment for these ideas on the dev team.
 
 If you think about the OpenSCAD language as something similar to HTML, but for 3D modeling, you’d still have a need for various programs generating code in this language (similar to the plethora of HTML generators out there). There exist a number of tools for helping with OpenSCAD code generation from existing programming languages (python, ruby, C++, haskell, clojure off the top of my head) and there are tools offering Javascript interfaces for similar purposes (OpenJSCAD, CoffeeSCAD). Until we have a really good reason to do so in OpenSCAD proper, and a really good candidate for which language to support, I think it’s better to keep these things separate. 
+
+## Errors
+
+### Why am I getting "no top level geometry to render"?
+
+This can have different reasons, some common ones include
+
+**Missing / Commented out module call**
+
+```
+module model() {
+  cube(20);
+}
+%model();
+```
+Using the `%` modifier does not only make the part transparent, it's not included in the final render!
+
+**Difference / Intersection with wrong translated objects**
+
+The easiest way to solve this type of issues is to highlight the objects using the `#` modifier and see if the objects are placed at the position where they should be.
+
+**Importing broken STL files**
+
+See [Why is my imported STL file only showing up with F5 but not F6?](#why-is-my-imported-stl-file-only-showing-up-with-f5-but-not-f6))
