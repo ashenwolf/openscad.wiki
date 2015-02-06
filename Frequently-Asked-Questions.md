@@ -1,7 +1,21 @@
 
 ## Display
 
-### Why is the preview so slow
+### What are those strange flickering artifacts in the preview?
+
+This is typically caused by differencing objects that share one or more faces, e.g.:
+```
+difference() {
+  cube(20, center = true);
+  cylinder(r = 10, h = 20, center = true);
+}
+```
+
+In most cases the final render will be fine, but it's recommended to make the cuts a little bit larger to prevent this type of issues.
+
+See also: https://en.wikipedia.org/wiki/Z-fighting
+
+### Why is the preview so slow?
 
 http://forum.openscad.org/Why-is-for-so-slow-tp11511p11531.html
 
