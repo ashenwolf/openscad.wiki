@@ -4,6 +4,8 @@
   * [What are those strange flickering artifacts in the preview?](#what-are-those-strange-flickering-artifacts-in-the-preview)
   * [Why are some parts (e.g. holes) of the model not rendered correctly?](#why-are-some-parts-eg-holes-of-the-model-not-rendered-correctly)
   * [Why is the preview so slow?](#why-is-the-preview-so-slow)
+* [Import](#import)
+  * [Why is my imported STL file only showing up with F5 but not F6?](#why-is-my-imported-stl-file-only-showing-up-with-f5-but-not-f6)
 * [Language](#language)
   * [Why am I getting an error when writing a = a + 1?](#why-am-i-getting-an-error-when-writing-a--a--1)
 
