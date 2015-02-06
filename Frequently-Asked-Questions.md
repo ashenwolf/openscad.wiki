@@ -15,6 +15,24 @@ In most cases the final render will be fine, but it's recommended to make the cu
 
 See also: https://en.wikipedia.org/wiki/Z-fighting
 
+### Some parts of the model are not rendered correctly (e.g. holes)
+
+This can happen when using features like `linear_extrude()` or when importing objects. The complexity of the objects is not known. For more complex objects, the `convexity` parameter can be used to specify the value. Note that higher values will cause a slowdown in preview.
+
+```
+difference() {
+    linear_extrude(height = 15) {
+        difference() {
+            square([50, 50]);
+            translate([10, 10]) circle(5);
+        }
+    }
+    translate([25, 25]) cube([5, 5, 40], center = true);
+}
+```
+
+See also https://en.wikipedia.org/wiki/Convexity_%28mathematics%29
+
 ### Why is the preview so slow?
 
 http://forum.openscad.org/Why-is-for-so-slow-tp11511p11531.html
