@@ -58,7 +58,7 @@ http://forum.openscad.org/Why-is-for-so-slow-tp11511p11531.html
 
 This is hard to explain, but in essence, having intersections as the negative objects in difference is expensive. The preview rendering algorithm only allows having primitive objects as negatives, and everything else has to be unpacked.
 
-For example:
+For example (using `A+B` = `union()` / `A-B` = `difference()` / `A*B` = `intersection()`):
 
 `A - B*C - D*E`
 
