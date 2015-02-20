@@ -55,16 +55,6 @@ OpenSCAD caches intermediate results in memory (polygon meshes and CGAL objects)
 
 Difficulty: Medium. Caches are relatively well handled internally, so a similar interface could be used.
 
-# Web front-end
-
-Work towards separating the front-end and the back-end, to the point where their interfaces are reduced to exchanging evaluated CSG trees and resulting polygon meshes (or image snapshots). This gives us the opportunity to slowly move towards having a web-based UI, removing the need to maintain platform-specific front-end packages.
-
-There are a number of projects out there which have partially implemented the language front-end in JavaScript, mostly under the MIT license, so a large part of this task is to pull together the best among them, structuring the code and hook it up to a unified testing framework.
-
-Suggestion: Use node.js to help glue together server and client parts and start off spawning OpenSCAD processes from node.js. We can then gradually work towards librarification of OpenSCAD, which the core developers can tackle this while the work is being done on the front-end.
-
-Difficulty: Could be almost pure web dev, but requires some software architecture experience
-
 # Larger tasks for particularly experienced people
 
 These require deeper refactoring of the existing code base, longer discussions with subsequent consensus, as well as defining their scope in the first place:
