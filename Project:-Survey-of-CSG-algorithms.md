@@ -42,6 +42,7 @@ of a Constructive Solid Geometry Description in Web-based Rendering Environments
 
 ### Existing libraries or software
 * https://code.google.com/p/carve
+* https://github.com/evanw/csg.js
 
 ### Related software and other resources
 * http://www.plasm.net
