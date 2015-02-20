@@ -32,10 +32,16 @@ Medium to High
 
 ## Additional information
 
-* https://code.google.com/p/carve
-* http://www.plasm.net
-* http://www.gilbertbernstein.com/project_boolean.html
-* http://www.en.pms.ifi.lmu.de/publications/diplomarbeiten/Sebastian.Steuer/DA_Sebastian.Steuer.pdf
-* http://liris.cnrs.fr/mepp/
-* http://liris.cnrs.fr/Documents/Liris-4883.pdf
+### CSG Research
 
+* http://liris.cnrs.fr/mepp/
+* MEPP: [Exact and Efficient Booleans for Polyhedra](http://liris.cnrs.fr/Documents/Liris-4883.pdf)
+* Gilbert Bernstein1 and Don Fussell: [Fast, Exact, Linear Booleans](http://www.gilbertbernstein.com/project_boolean.html)
+* Sebastian Steuer: [Methods for Polygonalization
+of a Constructive Solid Geometry Description in Web-based Rendering Environments](http://www.en.pms.ifi.lmu.de/publications/diplomarbeiten/Sebastian.Steuer/DA_Sebastian.Steuer.pdf)
+
+### Existing libraries or software
+* https://code.google.com/p/carve
+
+### Related software and other resources
+* http://www.plasm.net
