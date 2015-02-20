@@ -42,11 +42,10 @@ Difficulty: Easy to get started (no C++ needed), next level would cmake/ctest/py
 
 The user interface could need a general brush-up (it's written in Qt).
 While at it, improvements could include
-* Improve code editor (look for external components): indentation, improve syntax and error highlighting
 * Improve 3D interaction: better mouse interaction, render grids, better wireframe
 * Add more GUI items to Preferences
 * Rework menus (they're a bit messy)
-* Add literal increment/decrement via keyboard shortcut and key-modified scrollwheel.
+* More well-behaved MDI across platforms
 
 Difficulty: Relatively easy - especially if there is already Qt experience.
 
