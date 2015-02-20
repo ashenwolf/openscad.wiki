@@ -36,15 +36,17 @@ Medium to High
 
 * http://liris.cnrs.fr/mepp/
 * MEPP: [Exact and Efficient Booleans for Polyhedra](http://liris.cnrs.fr/Documents/Liris-4883.pdf)
-* Gilbert Bernstein1 and Don Fussell: [Fast, Exact, Linear Booleans](http://www.gilbertbernstein.com/project_boolean.html)
+* Gilbert Bernstein and Don Fussell: [Fast, Exact, Linear Booleans](http://www.gilbertbernstein.com/project_boolean.html)
 * Sebastian Steuer: [Methods for Polygonalization
 of a Constructive Solid Geometry Description in Web-based Rendering Environments](http://www.en.pms.ifi.lmu.de/publications/diplomarbeiten/Sebastian.Steuer/DA_Sebastian.Steuer.pdf)
 
 ### Existing libraries or software
-* https://code.google.com/p/carve (see also pyPolyCSG)
-* https://github.com/evanw/csg.js
-* OpenCASCADE (see also OCE, Cadmium)
+* [Cork](https://github.com/gilbo/cork) - by Gilbert Bernstein
+* [Carve](https://code.google.com/p/carve) (see also pyPolyCSG)
+* [OpenCASCADE](http://www.opencascade.org) (see also [OCE](https://github.com/tpaviot/oce), [PythonOCC](http://www.pythonocc.org), [Cadmium](https://github.com/jay3sh/cadmium), [CADQuery](https://github.com/dcowden/cadquery) )
 * [CSGTool](https://github.com/sshirokov/csgtool)
+* [csg.js](https://github.com/evanw/csg.js)
+* [ThreeCSG](https://github.com/chandlerprall/ThreeCSG)
 
 ### Related software and other resources
 * http://www.plasm.net
