@@ -41,9 +41,10 @@ Medium to High
 of a Constructive Solid Geometry Description in Web-based Rendering Environments](http://www.en.pms.ifi.lmu.de/publications/diplomarbeiten/Sebastian.Steuer/DA_Sebastian.Steuer.pdf)
 
 ### Existing libraries or software
-* https://code.google.com/p/carve
+* https://code.google.com/p/carve (see also pyPolyCSG)
 * https://github.com/evanw/csg.js
-* OpenCASCADE, OCE, Cadmium
+* OpenCASCADE (see also OCE, Cadmium)
+* [CSGTool](https://github.com/sshirokov/csgtool)
 
 ### Related software and other resources
 * http://www.plasm.net
