@@ -54,6 +54,15 @@ OpenSCAD caches intermediate results in memory (polygon meshes and CGAL objects)
 
 Difficulty: Medium. Caches are relatively well handled internally, so a similar interface could be used.
 
+# OpenSCAD Standard Library
+
+OpenSCAD comes with a number of basic built-in primitives and operators. When creating 3D designs it would be useful to have access to a library of commonly used parts and techniques.
+One way of improving the current situation would be to define an _OpenSCAD Standard Library_. This would include well-defined, orthogonal, well-tested and well-documented components. All components would be user-space OpenSCAD code.
+
+Some initial attempts, as well as ongoing work is being on in [scad-utils](https://github.com/openscad/scad-utils) and the [dev branch of MCAD](https://github.com/openscad/MCAD/tree/dev).
+
+Difficulty: Medium. The main challenge is to have good enough structure, documentation and testing in order to have trustworthy and useful components.
+
 # Larger tasks for particularly experienced people
 
 These require deeper refactoring of the existing code base, longer discussions with subsequent consensus, as well as defining their scope in the first place:
