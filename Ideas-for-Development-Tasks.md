@@ -58,18 +58,21 @@ Difficulty: Medium. Caches are relatively well handled internally, so a similar 
 
 These require deeper refactoring of the existing code base, longer discussions with subsequent consensus, as well as defining their scope in the first place:
 
-* Multi-material support: https://github.com/openscad/openscad/wiki#wiki-multi-color-support-for-3d-printing
-* Rewrite OpenCSG with using modern OpenGL and OpenGL ES2 support, including WebGL
-* Experiment with improvements and/or alternatives to CGAL for performing time-consuming operations
-* Research possibilities for replacing our evaluation engine with an existing one (V8, scheme, Lua etc.)
+## Replace evaluation engine
 
-# Asynchronous calculation
+Research possibilities for replacing our evaluation engine with an existing one (V8, scheme, Lua etc.)
+
+## Multi-material support
+
+https://github.com/openscad/openscad/wiki#wiki-multi-color-support-for-3d-printing
+
+## Asynchronous calculation
 
 Sometimes, it's important to be able to prove near instantaneous previews, while rendering heavier components in the background. We want support for using placeholder objects which are successively replaced by real objects as they finish rendering.
 
 Difficulty: Relatively hard. Might require a fair bit of refactoring. Rendering would be done off-screen. Threading might be an issue.
 
-# Improve STL import
+## Improve STL import
 
 OpenSCAD fails on border-case STL models. This is typically caused by things like co-incident vertices caused by floating point inaccuracy. To improve this, this is the suggested path:
 * Refactor the internal mesh representation (core developer task)
@@ -79,7 +82,7 @@ OpenSCAD fails on border-case STL models. This is typically caused by things lik
 
 Difficulty: Medium, but could be relatively isolated once the refactoring is in place
 
-# Interactive Editor
+## Interactive Editor
 
 An often requested feature on the Mailing-List is to allow more interaction in the text editor. One example is to change number literals while the cursor is positioned at the number.
 
