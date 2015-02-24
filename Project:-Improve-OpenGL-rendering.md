@@ -40,3 +40,6 @@ Medium to High
 * GUI object inspection (e.g. highlight bbox, size of imported STLs)
 * Pick object in 3D window and highlighting in the code
 * Pick object in the code and highlight in the 3D window
+
+# Links
+* http://www.cs.ubc.ca/labs/imager/tr/2014/CartelModeling/Cartel_website/
