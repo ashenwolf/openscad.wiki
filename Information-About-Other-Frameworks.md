@@ -12,3 +12,8 @@ There are many existing frameworks that are helpful in identifying the goal. Som
 * Mesa is a collection of free and open-source libraries that implement several Rendering as well as video acceleration APIs related to hardware-accelerated 3D rendering, 3D computer graphics and GPGPU, the most prominent being OpenGL.
 * Housing implementations of Graphics APIs.
 * Mainly used on Linux and BSD
+
+## GLC
+* It is another OpenGL library.
+* GLC lib is a C++ library for high performance 3D application based on OpenGL and Qt4 or Qt5.
+* GLC Lib is designed to render very complex 3D scene ( 100 000 parts, 40 000 000 triangles).
