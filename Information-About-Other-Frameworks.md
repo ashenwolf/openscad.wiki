@@ -17,3 +17,9 @@ There are many existing frameworks that are helpful in identifying the goal. Som
 * It is another OpenGL library.
 * GLC lib is a C++ library for high performance 3D application based on OpenGL and Qt4 or Qt5.
 * GLC Lib is designed to render very complex 3D scene ( 100 000 parts, 40 000 000 triangles).
+
+## LIBRETRO
+* It is an API for Games/emulators etc.
+* Libretro is an lightweight C/C++ API designed for emulators,games,media players,graphics applications,augmented reality.
+* It specifies how to write a library, called Libretro core, so that it can be loaded by a frontend supporting Libretro API like RetroArch. 
+* The frontend then manages video, audio and input. Libretro API can be used for example to strip emulator of it's GUI components and convert it into dynamic library called Libretro core. 
