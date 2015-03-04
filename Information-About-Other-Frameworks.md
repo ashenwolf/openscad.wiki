@@ -5,7 +5,7 @@ There are many existing frameworks that are helpful in identifying the goal. Som
 * It is easy to integrate into existing applications and does not lay claim to the main loop.
 * A possible reason that libraries like GLFW are needed is that OpenGL by itself does not provide any mechanisms for creating the necessary context, managing windows, user input, timing etc. There are several other libraries available for aiding OpenGL development. The most common ones are freeglut, an Open Source implementation of GLUT, and SDL. However, freeglut is mostly concerned with providing a stable clone of GLUT, while SDL is too large for some people and has never had OpenGL as its main focus. GLFW is predicated on the assumption that there is room for a lightweight, modern library for managing OpenGL contexts, windows and input.
 
-### A Big Advantage
+### advantage
 * Although GLFW is written in C, bindings do exist to use the API with other programming languages including Ada, C#, Common Lisp, D, Go, Haskell, Java, Python, Rebol, Red, Ruby and Rust.
 
 ## MESA 3D
@@ -14,7 +14,7 @@ There are many existing frameworks that are helpful in identifying the goal. Som
 * Mainly used on Linux and BSD
 
 ## GLC
-* It is another OpenGL library.
+* It is another high performance OpenGL library.
 * GLC lib is a C++ library for high performance 3D application based on OpenGL and Qt4 or Qt5.
 * GLC Lib is designed to render very complex 3D scene ( 100 000 parts, 40 000 000 triangles).
 
