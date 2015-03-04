@@ -7,3 +7,8 @@ There are many existing frameworks that are helpful in identifying the goal. Som
 
 ### A Big Advantage
 * Although GLFW is written in C, bindings do exist to use the API with other programming languages including Ada, C#, Common Lisp, D, Go, Haskell, Java, Python, Rebol, Red, Ruby and Rust.
+
+## MESA 3D
+* Mesa is a collection of free and open-source libraries that implement several Rendering as well as video acceleration APIs related to hardware-accelerated 3D rendering, 3D computer graphics and GPGPU, the most prominent being OpenGL.
+* Housing implementations of Graphics APIs.
+* Mainly used on Linux and BSD
