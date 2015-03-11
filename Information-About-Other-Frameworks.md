@@ -23,3 +23,6 @@ There are many existing frameworks that are helpful in identifying the goal. Som
 * Libretro is an lightweight C/C++ API designed for emulators,games,media players,graphics applications,augmented reality.
 * It specifies how to write a library, called Libretro core, so that it can be loaded by a frontend supporting Libretro API like RetroArch. 
 * The frontend then manages video, audio and input. Libretro API can be used for example to strip emulator of it's GUI components and convert it into dynamic library called Libretro core. 
+
+## CARTEL
+* Cartel is a mesh visualization and modification tool designed for simplicity and clarity. It is built on top of a basic OpenGL 3.3 environment using the GLFW windowing system, and enables complex rendering effects through the easy use of shaders and textures. Deployment and compilation are simple due to the use of few, and common, dependancies. 
