@@ -29,14 +29,14 @@ Once again, this is intended as an advanced feature for library implementors. Co
 ### In a List Literal
 The unwrap operator can be used within a list literal.
 For example, `[1,&[2,3,4],5]` is equivalent to `[1,2,3,4,5]`,
-and `[&a,&b]` is equivalent to `append(a,b)`.
+and `[&a,&b]` is equivalent to `concat(a,b)`.
 
 ### In a List Comprehension
 The unwrap operator can be applied to the final expression in a list comprehension. This makes list comprehensions significantly more powerful.
 
-Here is how the `append` function can be implemented as a library function:
+Here is how the `concat` function could be implemented as a library function (if it weren't already built in):
 
-    function append(&args) = [for (a=args) &a];
+    function concat(&args) = [for (a=args) &a];
 
 Here's a useful idiom for using unwrap in a list comprehension for constructing arguments to `polyhedron`. Look at the `vertices=` and `indices=` lines:
 
