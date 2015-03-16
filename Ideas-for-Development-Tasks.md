@@ -18,7 +18,7 @@ There are a lot of open issues with very varying difficulty and time needed to s
 It would be very helpful and also very educational to spend some time managing issues.
 
 Suggesions:
-* Device a scheme to categorize issues making it easier to choose tasks.
+* Devise a scheme to categorize issues making it easier to choose tasks.
 * Handle incoming issues and communicate with reporters to be able to categorize issues to the point where it's possible to fix it without further communication.
 * Select issues with suitable difficulties and fix them.
 * A document or other means to ensure essential information is logged with issue reports (version, OS info, checklist etc) - maybe a Help/Dump command to output relevant state info??
