@@ -26,3 +26,10 @@ There are many existing frameworks that are helpful in identifying the goal. Som
 
 ## CARTEL
 * Cartel is a mesh visualization and modification tool designed for simplicity and clarity. It is built on top of a basic OpenGL 3.3 environment using the GLFW windowing system, and enables complex rendering effects through the easy use of shaders and textures. Deployment and compilation are simple due to the use of few, and common, dependancies. 
+
+## SFML
+*Simple and Fast Multimedia Library (SFML) is a cross-platform software development library designed to provide a simple interface to various multimedia components in computers. It is written in C++ with bindings available for C, D, Java, Python, Ruby, .NET, Go, Rust, OCaml, Euphoria and Nim. Experimental mobile ports were made available for iOS and Android with the release of SFML 2.2.
+
+SFML handles window creation and input as well as the creation and management of OpenGL contexts. It also provides a graphics module for simple hardware-accelerated 2D graphics which includes text rendering utilizing FreeType, an audio module that utilizes OpenAL and a networking module for basic TCP and UDP communication.
+
+SFML is free and open-source software provided under the terms of the zlib/png license. It is available on Windows, Linux, OS X and FreeBSD.
