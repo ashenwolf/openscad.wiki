@@ -1,7 +1,7 @@
 # Table of Contents
 
 * [General](#general)
-  * [How is OpenSCAD pronounced?](#how-is-OpenSCAD-pronounced)
+  * [How is OpenSCAD pronounced?](#how-is-openscad-pronounced)
 * [Display](#display)
   * [What are those strange flickering artifacts in the preview?](#what-are-those-strange-flickering-artifacts-in-the-preview)
   * [Why are some parts (e.g. holes) of the model not rendered correctly?](#why-are-some-parts-eg-holes-of-the-model-not-rendered-correctly)
