@@ -1,5 +1,7 @@
 # Table of Contents
 
+* [General](#general)
+  * [How is OpenSCAD pronounced?](#how-is-OpenSCAD-pronounced)
 * [Display](#display)
   * [What are those strange flickering artifacts in the preview?](#what-are-those-strange-flickering-artifacts-in-the-preview)
   * [Why are some parts (e.g. holes) of the model not rendered correctly?](#why-are-some-parts-eg-holes-of-the-model-not-rendered-correctly)
@@ -13,6 +15,12 @@
   * [Why are the error line numbers wrong?](#why-are-the-error-line-numbers-wrong)
 
 # Frequently Asked Questions
+
+## General
+
+### How is OpenSCAD pronounced?
+
+The intended pronounciation is: __Open__ - __ESS__ - __CAD__
 
 ## Display
 
