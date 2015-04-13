@@ -21,18 +21,21 @@ The primary ideas are:
   The syntax is: "name = entity". Since this syntax is now used as well for function and module
   definitions, users will be less likely to confuse this syntax with an assignment statement.
 * Use simple, consistent scoping rules, which work the same for all entity types.
-  We will use standard lexical scoping, and it will be an error to define the same
-  name twice in the same scope.
+  We will use standard lexical scoping. It will be an error to define the same
+  name twice in the same scope, or to reference an undefined name.
 * The syntax of modules will be revised so that there is a formal parameter list
   for shape parameters as well as for value parameters.
   This will enable better error reporting, in conjunction with OEP6,
   which will deal more directly with error reporting.
 
-We will **not break backward compatibility** with existing OpenSCAD scripts.
+We will **not break backward compatibility** with existing OpenSCAD scripts[*].
 Instead, we will use some simple heuristics to detect whether a given script uses
 the old syntax or the new syntax. A magic declaration of the syntax version will not
 be required. New syntax scripts will be able to include old syntax scripts,
 and vice versa.
+
+[*] Probably there are rare edge cases that aren't backward compatible.
+This proposal needs a more thorough review to discover and document or fix such edge cases.
 
 This proposal works together with and is consistent with [[OEP4: Unwrap Operator]]
 and [[OEP6: Better Error Reporting]].
