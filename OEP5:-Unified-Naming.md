@@ -18,7 +18,8 @@ We propose to enhance OpenSCAD to solve these problems.
 The primary ideas are:
 * Use a single namespace for all named entities.
 * Use a single consistent syntax for defining all named entities.
-  The syntax is: "name = entity".
+  The syntax is: "name = entity". Since this syntax is now used as well for function and module
+  definitions, users will be less likely to confuse this syntax with an assignment statement.
 * Use simple, consistent scoping rules, which work the same for all entity types.
   We will use standard lexical scoping, and it will be an error to define the same
   name twice in the same scope.
@@ -33,7 +34,7 @@ the old syntax or the new syntax. A magic declaration of the syntax version will
 be required. New syntax scripts will be able to include old syntax scripts,
 and vice versa.
 
-This proposal works together and is consistent with [[OEP4: Unwrap Operator]]
+This proposal works together with and is consistent with [[OEP4: Unwrap Operator]]
 and [[OEP6: Better Error Reporting]].
 It provides an alternative to some of the ideas in
 [[OEP3: Function Values and Variable Scoping improvements]].
