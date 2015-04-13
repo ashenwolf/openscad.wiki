@@ -11,3 +11,4 @@ This is supposed to be better than a simple feature request in the issue tracker
 * [[OEP3: Function Values and Variable Scoping improvements]]
 * [[OEP4: Unwrap Operator]]
 * [[OEP5: Unified Naming]]
+* [[OEP6: Better Error Reporting]]
