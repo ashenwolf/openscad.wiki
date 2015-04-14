@@ -157,8 +157,12 @@ When a group is passed as an argument to a module that expects a primitive shape
 All of this is existing functionality. There's not much you can do with groups, right now, except pass them as arguments to modules.
 
 I propose to add some operations on groups, which will extend the range of things you can do in a module.
+* `isgroup(S)` returns true if shape S is a group, otherwise false.
 * `grouplen(G)` returns the number of elements in G.
 * `G[i]` returns the i'th element of group G.
+
+A group can contain nested subgroups, forming a tree of shapes. Using these operations,
+you can traverse a tree of shapes.
 
 Finally, I'd like to modify the syntax so that `;` is optional if it is immediately followed by `}`.
 I would like to be able to write `{a;b;c}` for a group, instead of `{a;b;c;}`,
