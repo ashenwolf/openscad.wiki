@@ -276,5 +276,14 @@ The following syntax can only occur in a new-style script:
 * script("...")
 
 A script that contains neither old- nor new-style syntax will be interpreted as new-style.
-Other than bugs, the main risk of backward compatibility issues comes from this situation,
-but it's hard to come up with a realistic example where this would cause problems.
+
+If a new-style script references an old-style script, then:
+* The old script has 3 namespaces, for values, functions and modules.
+* The same name could be defined twice. Let's suppose there is a value and a function with the same name X.
+* It's an error if the new-style script attempts to `use` the old script in this case, because `X` is multiply defined.
+* It's an error if the new-style script attempts to reference `X` directly using dot notation, because X is multiply defined.
+
+If an old-style script `use`s or `include`s a new-style script, then:
+* The new script has only 1 namespace, for the 5 kinds of entities.
+* Old-style scripts do not support shape and script definitions.
+* Therefore, shape and script definitions skipped over; they are not added to any of the old script's 3 namespaces.  
