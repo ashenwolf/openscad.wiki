@@ -29,7 +29,7 @@ We can solve these problems with new syntax and new scoping rules.
 The primary ideas are:
 * Use a single namespace for all named entities.
 * Use a single consistent syntax for defining all named entities.
-  The syntax is: "name = entity". Since this syntax is now used as well for function and module
+  The syntax is: "name = entity;". Since this syntax is now used as well for function and module
   definitions, users will be less likely to confuse this syntax with an assignment statement.
 * Use simple, consistent scoping rules, which work the same for all entity types.
   We will use standard lexical scoping. It will be an error to define the same
