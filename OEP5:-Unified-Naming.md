@@ -144,13 +144,15 @@ The main reason to do it is consistency: all entities can be given names.
 #### Groups
 A group is a list of geometric objects. Groups are a special kind of shape. Groups are to shapes as lists are to values.
 
-The basic syntax for constructing a group is curly braces. This is a group of two shapes:
+The basic syntax for constructing a group is the `group` module. This is a group of two shapes:
 
-    { cube(20,center=true); translate([0,0,10]) sphere(10); }
+    group() { cube(20,center=true); translate([0,0,10]) sphere(10); }
 
-The `for` statement returns a group, with one element for each iteration. Here's a group of 3 shapes:
+The `for` module returns a group, with each iteration adding elements. Here's a group of 3 shapes:
 
     for (i=[1:3]) translate([i,i,i]) cube(2);
+
+In fact, any module that returns more than one shape, returns them as a group, even if the group is not explicitly constructed. You can see this in OpenSCAD by playing with "Display CSG Tree...".
 
 When a group is passed as an argument to a module that expects a primitive shape, it is converted to a primitive shape by an implicit union.
 
@@ -164,10 +166,6 @@ I propose to add some operations on groups, which will extend the range of thing
 A group can contain nested subgroups, forming a tree of shapes. Using these operations,
 you can traverse a tree of shapes.
 
-Finally, I'd like to modify the syntax so that `;` is optional if it is immediately followed by `}`.
-I would like to be able to write `{a;b;c}` for a group, instead of `{a;b;c;}`,
-so that the syntax of groups is more like the syntax of lists.
-
 ### Modules
 A module is a kind of function that maps a list of value arguments and a list of shape arguments
 onto another shape. Here's an example of a module call:
@@ -178,22 +176,36 @@ In this module call, the inner argument list has two value arguments, 'a' and 'b
 while the outer argument list has one shape argument, a cube.
 
 The old syntax for module definitions doesn't work in the new language.
-Instead, the new language introduces a syntax for anonymous module literals,
-and you can write module definitions like this:
+Instead, the new language introduces a syntax for anonymous module literals.
 
-    lineup = module(num, space){shape}
-    {
-        for (i = [0 : num-1])
-            translate([ space*i, 0, 0 ]) shape;
-    };
- 
+Consider this old-style module definition:
+
+    module add_wings(spread) {
+        translate([-spread,0,0]) children(1);
+        children(0);
+        translate([spread,0,0]) children(1);
+    }
+
 The new language doesn't support `children(...)`. Instead, module literals have a second
-formal parameter list, which lets you give a name to each shape parameter. 
-This is so that we have the ability to issue
+formal parameter list, which lets you give a name to each shape parameter.
+So `add_wings` is written like this:
+
+     add_wings = module(spread){body;wing} {
+        translate([-spread,0,0]) wing;
+        body;
+        translate([spread,0,0]) wing;
+    }
+
+The named formal parameters make the code easier to read.
+But mainly this gives us the ability to issue
 error messages if too few or too many shapes are passed as arguments. We do this by
 comparing the number of shape arguments actually passed to the formal parameter list.
-For example, if you call `lineup` with two shape arguments, you'll get an error.
+For example, if you call `add_wings` with more or less than two shape arguments, you'll get an error.
 
+A module can have a variable number of shape parameters.
+The `&` operator from [[OEP4: Unwrap Operator]]
+is used to specify a final formal parameter that matches all of the remaining shape arguments,
+and collects them into a group.
 The new language doesn't support `$children`. Instead, you apply `grouplen` to one of the
 shape parameters. Consider this module using the old syntax:
 
@@ -208,10 +220,6 @@ This is written as follows using the new syntax:
         for (i = [0 : grouplen(all)-1])
             scale([10 , 1, 1 ]) all[i];
     };
-   
-The `&` operator from [[OEP4: Unwrap Operator]]
-is used here to specify a final formal parameter that matches all of the remaining shape arguments,
-and collects them into a group.
 
 A module definition doesn't have to contain a module literal on the right side.
 You can also do this:
