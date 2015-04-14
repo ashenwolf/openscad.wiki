@@ -82,7 +82,7 @@ The existing language is broken down to reveal a number of different entity type
 There is now a single namespace for all entity names, regardless of type,
 and a consistent syntax for definitions of named entities:
 
-    _name_ = _entity_
+    name = entity
 
 Definitions can exist in nested scopes.
 There is a top level global scope. There are local scopes inside of modules, functions
@@ -113,7 +113,8 @@ What OpenSCAD users currently refer to as an assignment statement is
 actually a value definition. The syntax and scoping rules for value definitions
 will not change. For example,
 
-    answer = 42;
+    box_height = 40;
+    label_text = "hello world";
 
 ### Functions
 The new language introduces function literals, which represent anonymous functions,
@@ -128,7 +129,7 @@ Instead, you write a function definition like this:
 
 With this new syntax, it will be trivial to merge functions into the value universe,
 and allow function values to be passed as arguments to other functions.
-But that's a separate change from the changes being proposed here.
+But that's a separate change from the syntactic changes being proposed here.
 
 ### Shapes
 A shape is a geometric object like a square or cube.
@@ -191,8 +192,36 @@ of the kind currently referenced using the `include` and `use` statements.
 
 A script expression looks like this:
 
-    import("foo.scad")
+    import("MCAD/math.scad")
 
-This returns a script entity. Note that this is a special form of the import function, where the argument is a string literal,
+This returns a script entity. Note that this is a special form of the import function,
+recognized at compile time, where the argument is a string literal,
 and where the file extension is ".scad".
 Other uses of the import function do not return a script entity.
+
+A script can be given a name, which is useful if it is referenced multiple times:
+
+    math = import("MCAD/math.scad");
+
+You can use dot notation to reference top level definitions of any type within a script, eg:
+
+    math.deg(math.PI / 2)
+
+You can add all of the top-level definitions within a script to the current scope with the `use` command:
+
+    use math;
+    use import("MCAD/boxes.scad");
+
+This adds all of the definitions, but does not execute any top level geometry commands within the script.
+
+Some scripts contain top-level geometry. You can use such a script entity in any context requiring a shape: the script will be executed and the resulting geometry will be returned as a shape:
+
+    translate([1,1,1]) import("examples/example001.scad");
+
+Finally, you can customize a script by overriding some of its top level definitions, using a function call notation:
+
+    tripod = import("examples/example017.scad");
+    tripod(thickness = 10, total_height = 100);
+
+### Other Entity Types
+To be added later, as required.
