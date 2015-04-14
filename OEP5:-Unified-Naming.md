@@ -152,7 +152,7 @@ The `for` module returns a group, with each iteration adding elements. Here's a 
 
     for (i=[1:3]) translate([i,i,i]) cube(2);
 
-In fact, any module that returns more than one shape, returns them as a group, even if the group is not explicitly constructed. You can see this in OpenSCAD by playing with "Display CSG Tree...".
+In fact, any module that returns more than one shape, returns them as a group. You can see this in OpenSCAD by playing with "Display CSG Tree...".
 
 When a group is passed as an argument to a module that expects a primitive shape, it is converted to a primitive shape by an implicit union.
 
