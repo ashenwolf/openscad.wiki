@@ -286,4 +286,4 @@ If a new-style script references an old-style script, then:
 If an old-style script `use`s or `include`s a new-style script, then:
 * The new script has only 1 namespace, for the 5 kinds of entities.
 * Old-style scripts do not support shape and script definitions.
-* Therefore, shape and script definitions skipped over; they are not added to any of the old script's 3 namespaces.  
+* Therefore, shape and script definitions are skipped over; they are not added to any of the old script's 3 namespaces.  
