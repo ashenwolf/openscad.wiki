@@ -10,7 +10,7 @@ Problems:
   Users are led to believe that variables are reassignable, and that OpenSCAD must
   be like an imperative programming language with reassignable variables, which it is not.
   In fact, this behaviour is a side effect of a facility for overriding definitions within
-  a script. Definitions in the main script can be overriden from the command line,
+  a script. Definitions in the main script can be overridden from the command line,
   and definitions in an included script can be overridden from the parent script that contains
   the `include` statement. But that's not clearly documented either.
 * The current script inclusion mechanism (`include` and `use`) works at the parsing level,
@@ -25,7 +25,7 @@ Problems:
   * No error is reported if you pass too few or too many arguments
     to a function or module.
 
-We propose to enhance OpenSCAD to solve these problems.
+We can solve these problems with new syntax and new scoping rules.
 The primary ideas are:
 * Use a single namespace for all named entities.
 * Use a single consistent syntax for defining all named entities.
@@ -62,7 +62,7 @@ and vice versa.
 [*] Possibly there are rare edge cases that aren't backward compatible.
 This proposal needs a more thorough review to discover and document or fix such edge cases.
 
-This proposal works together with and is consistent with [[OEP4: Unwrap Operator]]
+This proposal works together with [[OEP4: Unwrap Operator]]
 and [[OEP6: Better Error Reporting]].
 It provides a fresh perspective on the problems that are described in
 [[OEP3: Function Values and Variable Scoping improvements]].
@@ -71,22 +71,21 @@ It provides a fresh perspective on the problems that are described in
 
 OpenSCAD contains a real mishmash of different syntaxes for giving names to entities,
 and for referencing named entities. All of this will be simplified and made consistent.
-The existing language is broken down to reveal a number of different entity types:
+The existing language is broken down to reveal five different entity types:
 * values
 * functions
 * shapes
 * modules
 * scripts
-* ...
 
 There is now a single namespace for all entity names, regardless of type,
-and a consistent syntax for definitions of named entities:
+and a consistent syntax for definitions of all named entities:
 
-    name = entity
+    name = entity;
 
 Definitions can exist in nested scopes.
 There is a top level global scope. There are local scopes inside of modules, functions
-and list comprehensions.
+and expressions.
 Definitions in a local scope override definitions in an outer scope.
 None of this is a change from the current language.
 What's new is that defining the same name twice in the same scope is an error,
@@ -98,7 +97,7 @@ doesn't try to change that. For example, values can be passed as arguments to fu
 but functions can't be passed as arguments to functions. We'd like to fix this, by merging
 functions into the value universe, but that's the job for a different OEP. With this OEP,
 we make this merging easier to do in the future by putting all entities into a single namespace,
-and introducing a single consistent definition syntax, but that's as far as we go.
+and introducing function literals, but that's as far as we go.
 
 For each entity type, there is syntax for constructing new entities of that type.
 This will all be made clear in the following sections.
@@ -110,8 +109,8 @@ What OpenSCAD calls 'variables' are in fact named values.
 The constructors for values are expressions like sin(x), "abc" and [1,2,3].
 
 What OpenSCAD users currently refer to as an assignment statement is
-actually a value definition. The syntax and scoping rules for value definitions
-will not change. For example,
+actually a value definition. The syntax for value definitions
+does not change. For example,
 
     box_height = 40;
     label_text = "hello world";
@@ -136,18 +135,38 @@ A shape is a geometric object like a square or cube.
 What's new is that shapes are now considered entities, and thus
 it is possible to give them names, like this:
 
-    unit_cube = cube([1,1,1]);
-    snake = for (i = [0:10]) { translate([i,i,i])cube([2,2,2]); }
+    unit_cube = cube(1);
+    snake = for (i = [0:10]) { translate([i,i,i]) cube(2); };
 
 This doesn't appear to add much power to the language,
 but local shape definitions could be quite handy within a module.
 The main reason to do it is consistency: all entities can be given names.
 
+### Groups
+A group is a list of geometric objects. Groups are a special kind of shape. Groups are to shapes as lists are to values.
+
+The basic syntax for constructing a group is curly braces. This is a group of two shapes:
+
+    { cube(20,center=true); translate([0,0,10]) sphere(10); }
+
+The `for` statement returns a group, with one element for each iteration. Here's a group of 3 shapes:
+
+    for (i=[1:3]) translate([i,i,i]) cube(2);
+
+When a group is passed as an argument to a module that expects a primitive shape, it is converted to a primitive shape by an implicit union.
+
+All of this is existing functionality. There's not much you can do with groups, right now, except pass them as arguments to modules.
+
+I propose to add some operations on groups, which will make OpenSCAD more powerful.
+* `grouplen(G)` returns the number of elements in G.
+* `G[i]` returns the i'th element of group G.
+In either case, if G is a primitive shape, then it behaves like a group of length 1.
+
 ### Modules
 A module is a kind of function that maps a list of value arguments and a list of shape arguments
 onto another shape. Here's an example of a module call:
 
-    my_module(a, b){ cube([1,1,1]); }
+    my_module(a, b, c){ cube(1); }
 
 In this module call, the inner argument list has two value arguments, 'a' and 'b',
 while the outer argument list has one shape argument, a cube.
@@ -160,31 +179,37 @@ and you can write module definitions like this:
     {
         for (i = [0 : num-1])
             translate([ space*i, 0, 0 ]) shape;
-    }
+    };
  
 The new language doesn't support `children(...)`. Instead, module literals have a second
-formal parameter list for shape parameters. This is so that we have the ability to issue
+formal parameter list, which lets you give a name to each shape parameter. This is so that we have the ability to issue
 error messages if too few or too many shapes are passed as arguments. We do this by
-comparing the number of shape parameters actually passed to the formal parameter list.
+comparing the number of shape arguments actually passed to the formal parameter list.
 
-If you want to reference all of the shape arguments as a single group,
-then you use the unwrap operator (`&`) from [[OEP4: Unwrap Operator]].
-For example,
+The new language doesn't support `$children`. Instead, you apply `grouplen` to one of the
+shape parameters. Consider this module using the old syntax:
 
-    // rotate to other center point:
-    rz = module(angle, center=undef){&all;}
-    {
-      translate(center)
-        rotate(angle)
-          translate(-center)
-            all;
+    module elongate() {
+        for (i = [0 : $children-1])
+            scale([10 , 1, 1 ]) children(i);
     }
-In this example, `all` replaces a call to `children()`.
+
+This is written as follows using the new syntax:
+
+    elongate = module(){&all;} {
+        for (i = [0 : grouplen(all)-1])
+            scale([10 , 1, 1 ]) all[i];
+    }
+   
+The `&` operator from [[OEP4: Unwrap Operator]]
+is used to specify a formal parameter that matches all of the shape arguments,
+and collects them into a group.
 
 A module definition doesn't have to contain a module literal on the right side.
 You can also do this:
 
     cuboid = cube;
+    cuboid([1,2,3]);
 
 ### Scripts
 A script is another kind of an entity: it is an external OpenSCAD script,
@@ -192,16 +217,14 @@ of the kind currently referenced using the `include` and `use` statements.
 
 A script expression looks like this:
 
-    import("MCAD/math.scad")
+    script("MCAD/math.scad")
 
-This returns a script entity. Note that this is a special form of the import function,
-recognized at compile time, where the argument is a string literal,
-and where the file extension is ".scad".
-Other uses of the import function do not return a script entity.
+This returns a script entity. The argument must be a string literal,
+since we process scripts at compile time.
 
 A script can be given a name, which is useful if it is referenced multiple times:
 
-    math = import("MCAD/math.scad");
+    math = script("MCAD/math.scad");
 
 You can use dot notation to reference top level definitions of any type within a script, eg:
 
@@ -210,21 +233,18 @@ You can use dot notation to reference top level definitions of any type within a
 You can add all of the top-level definitions within a script to the current scope with the `use` command:
 
     use math;
-    use import("MCAD/boxes.scad");
+    use script("MCAD/boxes.scad");
 
 This adds all of the definitions, but does not execute any top level geometry commands within the script.
 
 Some scripts contain top-level geometry. You can use such a script entity in any context requiring a shape: the script will be executed and the resulting geometry will be returned as a shape:
 
-    translate([1,1,1]) import("examples/example001.scad");
+    translate([1,1,1]) script("examples/example001.scad");
 
 Finally, you can customize a script by overriding some of its top level definitions, using a function call notation:
 
-    tripod = import("examples/example017.scad");
+    tripod = script("examples/example017.scad");
     tripod(thickness = 10, total_height = 100);
-
-### Other Entity Types
-To be defined later.
 
 ## Implementation
 
@@ -248,6 +268,7 @@ The following syntax can only occur in a new-style script:
 * new-style function literals: function(args) ...
 * new-style module literals: module(args) ...
 * new-style use statements: use ... with no angle brackets
+* script("...")
 
 A script that contains neither old- nor new-style syntax will be interpreted as new-style.
 Other than bugs, the main risk of backward compatibility issues comes from this situation,
