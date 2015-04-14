@@ -142,7 +142,7 @@ This doesn't appear to add much power to the language,
 but local shape definitions could be quite handy within a module.
 The main reason to do it is consistency: all entities can be given names.
 
-### Groups
+#### Groups
 A group is a list of geometric objects. Groups are a special kind of shape. Groups are to shapes as lists are to values.
 
 The basic syntax for constructing a group is curly braces. This is a group of two shapes:
@@ -199,7 +199,7 @@ This is written as follows using the new syntax:
     elongate = module(){&all;} {
         for (i = [0 : grouplen(all)-1])
             scale([10 , 1, 1 ]) all[i];
-    }
+    };
    
 The `&` operator from [[OEP4: Unwrap Operator]]
 is used to specify a formal parameter that matches all of the shape arguments,
