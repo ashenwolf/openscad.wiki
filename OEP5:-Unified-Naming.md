@@ -224,4 +224,31 @@ Finally, you can customize a script by overriding some of its top level definiti
     tripod(thickness = 10, total_height = 100);
 
 ### Other Entity Types
-To be added later, as required.
+To be defined later.
+
+## Implementation
+
+These changes are primarily syntactic, and the biggest changes will be to the parser.
+* A grammar will be defined that contains the union of the old syntax and the new syntax.
+* The new parser will read an entire script file and return a parse tree. It will not
+  process `use` and `include` statements.
+
+Given a parse tree, the compiler will next examine it to see if it contains syntax that is specific to the old language, or syntax that is specific to the new language.
+If the script contains both old and new syntax, then you get a compile error.
+Otherwise, if it contains purely old syntax, then it will be compiled as an old-style script.
+Otherwise, it will be compiled as a new-style script.
+
+The following syntax can only occur in an old-style script:
+* old-style function definitions: function name(args) = ...
+* old-style module definitions: module name(args) ...
+* old-style include statements: include <...>
+* old-style use statements: use <...>
+
+The following syntax can only occur in a new-style script:
+* new-style function literals: function(args) ...
+* new-style module literals: module(args) ...
+* new-style use statements: use ... with no angle brackets
+
+A script that contains neither old- nor new-style syntax will be interpreted as new-style.
+Other than bugs, the main risk of backward compatibility issues comes from this situation,
+but it's hard to come up with a realistic example where this would cause problems.
