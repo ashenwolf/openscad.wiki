@@ -201,7 +201,7 @@ This is written as follows using the new syntax:
     };
    
 The `&` operator from [[OEP4: Unwrap Operator]]
-is used to specify a formal parameter that matches all of the shape arguments,
+is used to specify a final formal parameter that matches all of the remaining shape arguments,
 and collects them into a group.
 
 A module definition doesn't have to contain a module literal on the right side.
