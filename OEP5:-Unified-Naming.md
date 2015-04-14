@@ -53,14 +53,11 @@ If your code contains a bug (you mistyped a name, you supplied too few or too ma
 arguments to a function or module), then you are more likely to get an informative
 error message that explains what you did wrong.
 
-We will **not break backward compatibility** with existing OpenSCAD scripts[*].
+We will **not break backward compatibility** with existing OpenSCAD scripts.
 Instead, we will use some simple heuristics to detect whether a given script uses
 the old syntax or the new syntax. A magic declaration of the syntax version will not
 be required. New syntax scripts will be able to include old syntax scripts,
 and vice versa.
-
-[*] Possibly there are rare edge cases that aren't backward compatible.
-This proposal needs a more thorough review to discover and document or fix such edge cases.
 
 This proposal works together with [[OEP4: Unwrap Operator]]
 and [[OEP6: Better Error Reporting]].
