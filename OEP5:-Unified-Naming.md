@@ -157,9 +157,13 @@ When a group is passed as an argument to a module that expects a primitive shape
 
 All of this is existing functionality. There's not much you can do with groups, right now, except pass them as arguments to modules.
 
-I propose to add some operations on groups, which will make OpenSCAD more powerful.
+I propose to add some operations on groups, which will extend the range of things you can do in a module.
 * `grouplen(G)` returns the number of elements in G.
 * `G[i]` returns the i'th element of group G.
+
+Finally, I'd like to modify the syntax so that `;` is optional if it is immediately followed by `}`.
+I would like to be able to write `{a;b;c}` for a group, instead of `{a;b;c;}`,
+so that the syntax of groups is more like the syntax of lists.
 
 ### Modules
 A module is a kind of function that maps a list of value arguments and a list of shape arguments
@@ -174,16 +178,18 @@ The old syntax for module definitions doesn't work in the new language.
 Instead, the new language introduces a syntax for anonymous module literals,
 and you can write module definitions like this:
 
-    lineup = module(num, space){shape;}
+    lineup = module(num, space){shape}
     {
         for (i = [0 : num-1])
             translate([ space*i, 0, 0 ]) shape;
     };
  
 The new language doesn't support `children(...)`. Instead, module literals have a second
-formal parameter list, which lets you give a name to each shape parameter. This is so that we have the ability to issue
+formal parameter list, which lets you give a name to each shape parameter. 
+This is so that we have the ability to issue
 error messages if too few or too many shapes are passed as arguments. We do this by
 comparing the number of shape arguments actually passed to the formal parameter list.
+For example, if you call `lineup` with two shape arguments, you'll get an error.
 
 The new language doesn't support `$children`. Instead, you apply `grouplen` to one of the
 shape parameters. Consider this module using the old syntax:
@@ -195,13 +201,13 @@ shape parameters. Consider this module using the old syntax:
 
 This is written as follows using the new syntax:
 
-    elongate = module(){&all;} {
+    elongate = module(){&all} {
         for (i = [0 : grouplen(all)-1])
             scale([10 , 1, 1 ]) all[i];
     };
    
 The `&` operator from [[OEP4: Unwrap Operator]]
-is used to specify a final formal parameter that matches all of the remaining shape arguments,
+is used here to specify a final formal parameter that matches all of the remaining shape arguments,
 and collects them into a group.
 
 A module definition doesn't have to contain a module literal on the right side.
