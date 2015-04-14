@@ -190,11 +190,11 @@ The new language doesn't support `children(...)`. Instead, module literals have 
 formal parameter list, which lets you give a name to each shape parameter.
 So `add_wings` is written like this:
 
-     add_wings = module(spread){body;wing} {
+    add_wings = module(spread){body;wing} {
         translate([-spread,0,0]) wing;
         body;
         translate([spread,0,0]) wing;
-    }
+    };
 
 The named formal parameters make the code easier to read.
 But mainly this gives us the ability to issue
