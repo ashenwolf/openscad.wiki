@@ -160,7 +160,6 @@ All of this is existing functionality. There's not much you can do with groups, 
 I propose to add some operations on groups, which will make OpenSCAD more powerful.
 * `grouplen(G)` returns the number of elements in G.
 * `G[i]` returns the i'th element of group G.
-In either case, if G is a primitive shape, then it behaves like a group of length 1.
 
 ### Modules
 A module is a kind of function that maps a list of value arguments and a list of shape arguments
