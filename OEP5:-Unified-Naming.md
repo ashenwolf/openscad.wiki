@@ -81,6 +81,7 @@ The existing language is broken down to reveal a number of different entity type
 
 There is now a single namespace for all entity names, regardless of type,
 and a consistent syntax for definitions of named entities:
+
     _name_ = _entity_
 
 Definitions can exist in nested scopes.
@@ -106,20 +107,23 @@ This will all be made clear in the following sections.
 Values are the entities that can be passed as arguments to functions.
 What OpenSCAD calls 'variables' are in fact named values.
 
-The constructors for values are expressions like 42, "abc" and [1,2,3].
+The constructors for values are expressions like sin(x), "abc" and [1,2,3].
 
 What OpenSCAD users currently refer to as an assignment statement is
 actually a value definition. The syntax and scoping rules for value definitions
 will not change. For example,
+
     answer = 42;
 
 ### Functions
 The new language introduces function literals, which represent anonymous functions,
 and look like this:
+
     function(x,y) x > y ? x : y
 
-The old syntax for function definitions doesn't work in the new syntax.
+The old syntax for function definitions doesn't work in the new language.
 Instead, you write a function definition like this:
+
     max = function(x,y) x > y ? x : y;
 
 With this new syntax, it will be trivial to merge functions into the value universe,
@@ -130,6 +134,7 @@ But that's a separate change from the changes being proposed here.
 A shape is a geometric object like a square or cube.
 What's new is that shapes are now considered entities, and thus
 it is possible to give them names, like this:
+
     unit_cube = cube([1,1,1]);
     snake = for (i = [0:10]) { translate([i,i,i])cube([2,2,2]); }
 
@@ -140,13 +145,16 @@ The main reason to do it is consistency: all entities can be given names.
 ### Modules
 A module is a kind of function that maps a list of value arguments and a list of shape arguments
 onto another shape. Here's an example of a module call:
+
     my_module(a, b){ cube([1,1,1]); }
+
 In this module call, the inner argument list has two value arguments, 'a' and 'b',
 while the outer argument list has one shape argument, a cube.
 
 The old syntax for module definitions doesn't work in the new language.
 Instead, the new language introduces a syntax for anonymous module literals,
 and you can write module definitions like this:
+
     lineup = module(num, space){shape;}
     {
         for (i = [0 : num-1])
@@ -161,6 +169,7 @@ comparing the number of shape parameters actually passed to the formal parameter
 If you want to reference all of the shape arguments as a single group,
 then you use the unwrap operator (`&`) from [[OEP4: Unwrap Operator]].
 For example,
+
     // rotate to other center point:
     rz = module(angle, center=undef){&all;}
     {
@@ -173,14 +182,17 @@ In this example, `all` replaces a call to `children()`.
 
 A module definition doesn't have to contain a module literal on the right side.
 You can also do this:
+
     cuboid = cube;
 
 ### Scripts
 A script is another kind of an entity: it is an external OpenSCAD script,
 of the kind currently referenced using the `include` and `use` statements.
 
-A script literal looks like this:
+A script expression looks like this:
+
     import("foo.scad")
-Note that this is a special form of the import function, where the argument is a string literal,
+
+This returns a script entity. Note that this is a special form of the import function, where the argument is a string literal,
 and where the file extension is ".scad".
 Other uses of the import function do not return a script entity.
