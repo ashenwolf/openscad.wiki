@@ -135,8 +135,10 @@ it is possible to give them names, like this:
     unit_cube = cube(1);
     snake = for (i = [0:10]) { translate([i,i,i]) cube(2); };
 
-This doesn't appear to add much power to the language,
-but local shape definitions could be quite handy within a module.
+At first glance, this doesn't add much power to the language,
+but local shape definitions are actually quite useful within modules,
+especially in conjunction with the new features described below
+(group operations and explicitly named shape parameters).
 The main reason to do it is consistency: all entities can be given names.
 
 #### Groups
