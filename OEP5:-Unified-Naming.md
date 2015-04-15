@@ -80,6 +80,17 @@ and a consistent syntax for definitions of all named entities:
 
     name = entity;
 
+OpenSCAD is a "functional" or "declarative" language.
+The meaning of a definition is that the name on the left is interchangeable with the expression on the right. So after writing
+
+    pi = 3.1416;
+
+then `pi` and `3.1416` are interchangeable, everywhere that the definition for 'pi' is in scope. Note that 'pi' is not a 'variable' in the Python or Javascript sense: its value cannot change. Similarly, after writing
+
+    unit_cube = cube(1);
+
+then `unit_cube;` and `cube(1);` have the same meaning.
+
 Definitions can exist in nested scopes.
 There is a top level global scope. There are local scopes inside of modules, functions
 and expressions.
