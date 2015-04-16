@@ -499,7 +499,7 @@ you could instead use
 
 But there is a tradeoff, because modules two syntactic advantages over functions.
 
-1. Modules have two argument lists, and this can make nested module calls look very pretty.
+(1) Modules have two argument lists, and this can make nested module calls look very pretty.
 Compare this:
 
     scale([0.5,1,1.5])
@@ -516,7 +516,7 @@ to this:
 
 In the second case, you have nested argument lists, and you have to count to determine the correct number of closing parentheses. This feature (of modules) is very similar to a syntactic feature of most functional programming languages called "currying".
 
-2. Modules have this very sophisticated syntax for constructing groups of shapes in their second argument list. A `for` statement adds a variable number of shapes to the group you are constructing, adding 0 or more shapes at each iteration. An `if` statement adds a variable number of shapes to a group you are constructing, using conditional logic. You can conveniently interleave definitions and shape-generating statements. By contrast, our current list comprehension syntax is much more limited, much less expressive, and not fully compatible.
+(2) Modules have this very sophisticated syntax for constructing groups of shapes in their second argument list. A `for` statement adds a variable number of shapes to the group you are constructing, adding 0 or more shapes at each iteration. An `if` statement adds a variable number of shapes to a group you are constructing, using conditional logic. You can conveniently interleave definitions and shape-generating statements. By contrast, our current list comprehension syntax is much more limited, much less expressive, and not fully compatible.
 
 I am going to separate out these two issues, and propose two more language modifications:
 * A "functor" is a new kind of function with two argument lists.
