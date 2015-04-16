@@ -484,6 +484,8 @@ To review, we have reduced OEP5 to 3 entity types:
 * Scripts
 
 Modules still have all of their funky syntax.
+
+## Functors are Generalized Modules
 If you are defining a new shape operation,
 you no longer have to write a module, if you don't want to.
 You have a choice, you can write a function instead.
@@ -495,10 +497,30 @@ you could instead use
 
     my_shape_function(a,b,[cube(x),sphere(y)]);
 
-But there is a tradeoff, because modules have this very sophisticated syntax for constructing groups of shapes. A `for` statement adds a variable number of shapes to the group you are constructing, adding 0 or more shapes at each iteration. An `if` statement adds a variable number of shapes to a group you are constructing, using conditional logic. You can conveniently interleave definitions and shape-generating statements. By contrast, our current list comprehension syntax is much more limited, much less expressive, and not fully compatible.
+But there is a tradeoff, because modules two syntactic advantages over functions.
 
-This raises the question about whether we should unify our list syntax and our group syntax somehow.
-At least so that list syntax is as powerful and expressive as group syntax.
-This is where my head explodes.
+1. Modules have two argument lists, and this can make nested module calls look very pretty.
+Compare this:
 
-So the appendix ends here, for now.
+    scale([0.5,1,1.5])
+      rotate([45,45,45])
+        translate([10,20,30])
+          cube(10);
+
+to this:
+
+    scale([0.5,1,1.5],
+      rotate([45,45,45],
+        translate([10,20,30],
+          cube(10))));
+
+In the second case, you have nested argument lists, and you have to count to determine the correct number of closing parentheses. This feature (of modules) is very similar to a syntactic feature of most functional programming languages called "currying".
+
+2. Modules have this very sophisticated syntax for constructing groups of shapes in their second argument list. A `for` statement adds a variable number of shapes to the group you are constructing, adding 0 or more shapes at each iteration. An `if` statement adds a variable number of shapes to a group you are constructing, using conditional logic. You can conveniently interleave definitions and shape-generating statements. By contrast, our current list comprehension syntax is much more limited, much less expressive, and not fully compatible.
+
+I am going to separate out these two issues, and propose two more language modifications:
+* A "functor" is a new kind of function with two argument lists.
+  Functors are generalized modules.
+  They replace modules, and are also first class values.
+* I'm going to unify our list syntax and our group syntax into a combined syntax with the power of both.
+  This new generalized list syntax can of course be used in conjunction with functors.
