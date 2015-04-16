@@ -184,6 +184,8 @@ I propose to add some operations on groups, which will extend the range of thing
 * `isgroup(S)` returns true if shape S is a group, otherwise false.
 * `grouplen(G)` returns the number of elements in G.
 * `G[i]` returns the i'th element of group G.
+* `for (sh=G) ...` lets you directly iterate over a group. The variable `sh` is a shape variable,
+  in this context.
 
 A group can contain nested subgroups, forming a tree of shapes. Using these operations,
 you can traverse a tree of shapes.
@@ -327,6 +329,41 @@ This appendix is *not* part of the OEP.
 It contains a set of speculative ideas inspired by the OEP,
 but there is no coherent design proposal here.
 
+## Functions as Values
+We've discussed elsewhere the idea of turning functions into first class values.
+It has come up in the context of generalized extrusion.
+
+This OEP overcomes the principal barriers to making this possible.
+It puts function names and value names into a single namespace.
+And it introduces function literals.
+
+Ah, but once we do this, then we open ourselves up to the world of higher order functional
+programming, and all of the useful idioms associated with that.
+(A "higher order function" is a function that takes one or more functions as arguments.)
+
+I'm going to propose a very small set of extensions along these lines.
+The two most popular and useful of the higher order functions are 'map' and 'reduce'.
+Even people who aren't functional programmers may have heard of Google's map/reduce technology.
+So these names may already be familiar. I propose to add `map` and `reduce` to
+the set of predefined functions.
+
+    map = function(f, list) [for (i=list) f(i)];
+
+    reduce = function(f, z, list, i=0)
+      len(list) == 0 ? z : reduce(f, f(z, list[i]), list, i+1);
+
+When using these functions, you are typically using function literals
+for the first argument. For example,
+
+    sum = function(list) reduce(function(x,y)x+y, 0, list)
+
+The keyword `function` is quite verbose in this context.
+Other functional languages let you use `λ` or `\` as a shorter alternative.
+So that's what I propose.
+
+    // add up a list of numbers
+    sum = λ(list) reduce(λ(x,y)x+y, 0, list)
+
 ## Programming with Modules and Groups
 These language extensions make groups (of shapes) as powerful as lists (of values).
 Consider that there are several built-in operations that take lists of lists of numbers as arguments:
@@ -345,6 +382,8 @@ Given this definition,
     mycube = module(x){} cube(x);
 
 then `mycube(2)` will return `cube(2)` (that is, it will not return a group containing a cube).
+
+I'll have more to say about this later in a discussion of referentially transparent shape expressions.
 
 ## Functions that take Shape as Arguments
 This OEP introduces isgroup(Shape) and grouplen(Group).
