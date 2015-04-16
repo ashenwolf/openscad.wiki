@@ -69,11 +69,11 @@ It provides a fresh perspective on the problems that are described in
 OpenSCAD contains a real mishmash of different syntaxes for giving names to entities,
 and for referencing named entities. All of this will be simplified and made consistent.
 The existing language is broken down to reveal five different entity types:
-* values
-* functions
-* shapes
-* modules
-* scripts
+1. values
+2. functions
+3. shapes
+4. modules
+5. scripts
 
 There is now a single namespace for all entity names, regardless of type,
 and a consistent syntax for definitions of all named entities:
@@ -85,27 +85,36 @@ The meaning of a definition is that the name on the left is interchangeable with
 
     pi = 3.1416;
 
-then `pi` and `3.1416` are interchangeable, everywhere that the definition for 'pi' is in scope. Note that 'pi' is not a 'variable' in the Python or Javascript sense: its value cannot change. Similarly, after writing
+then `pi` and `3.1416` are interchangeable, everywhere that the definition for 'pi' is in scope.
+Note that 'pi' is a constant. It is not a 'variable' in the Python or Javascript sense:
+its value cannot change. Similarly, after writing
 
     unit_cube = cube(1);
 
 then `unit_cube;` and `cube(1);` have the same meaning.
 
-Definitions can exist in nested scopes.
-There is a top level global scope. There are local scopes inside of modules, functions
-and expressions.
-Definitions in a local scope override definitions in an outer scope.
-None of this is a change from the current language.
-What's new is that defining the same name twice in the same scope is an error,
-and referencing an undefined name is an error.
+OpenSCAD now has a simple static type system, with 5 entity types. The purpose is to impose the same
+restrictions that OpenSCAD has always imposed. Given the above definitions, `pi` is a value,
+and can only be used in value contexts (eg, as an argument to a function), while `unit_cube`
+is a shape, and can only be used in shape contexts (so it can't be passed as an argument to
+a function, you'll get a compile time type error). This OEP has stimulated a discussion about
+removing some of the type restrictions, but we don't deal with those ideas here.
 
-Each entity type represents a different 'universe'. Entities from different universes
-can't be substituted for one another--that's just the way OpenSCAD works, and this OEP
-doesn't try to change that. For example, values can be passed as arguments to functions,
-but functions can't be passed as arguments to functions. We'd like to fix this, by merging
-functions into the value universe, but that's the job for a different OEP. With this OEP,
-we make this merging easier to do in the future by putting all entities into a single namespace,
-and introducing function literals, but that's as far as we go.
+Definitions exist in nested scopes. Definitions in an inner scope shadow definitions
+inherited from a surrounding scope.
+1. There is a "builtin" scope, containing all of the value, function and module names
+   that are built in to the language. For example, "sin" is a builtin function, and
+   "cube" is a builtin module. OpenSCAD also has reserved words like "function" and "if",
+   which are not identifiers, and are not considered to be named entities.
+2. At the top level of each script (OpenSCAD source file) is a global scope, which is nested inside
+   of the builtin scope.
+3. There are local scopes inside of `{...}` statements and `let` expressions.
+   The formal parameter lists of functions and modules also introduce local scopes.
+
+These are the same rules used by the current language.
+But there are some new restrictions:
+* Defining the same name twice in the same scope is an error.
+* Referencing an undefined name is an error.
 
 For each entity type, there is syntax for constructing new entities of that type.
 This will all be made clear in the following sections.
@@ -163,7 +172,7 @@ The `for` module returns a group, with each iteration adding elements. Here's a 
 
     for (i=[1:3]) translate([i,i,i]) cube(2);
 
-In fact, any module that returns more than one shape, returns them as a group. You can see this in OpenSCAD by playing with "Display CSG Tree...".
+Currently, every user defined module returns a group. It is only primitive modules like `cube` that return a non-group. You can see this in OpenSCAD by playing with "Display CSG Tree...".
 
 When a group is passed as an argument to a module that expects a primitive shape, it is converted to a primitive shape by an implicit union.
 
@@ -183,32 +192,33 @@ onto another shape. Here's an example of a module call:
 
     my_module(a, b, c){ cube(1); }
 
-In this module call, the inner argument list has two value arguments, 'a' and 'b',
-while the outer argument list has one shape argument, a cube.
+In this module call,
+the inner argument list is delimited by parentheses, and has two value arguments, 'a' and 'b',
+while the outer argument list is delimited by braces, and has one shape argument, a cube.
 
 The old syntax for module definitions doesn't work in the new language.
 Instead, the new language introduces a syntax for anonymous module literals.
 
 Consider this old-style module definition:
 
-    module add_wings(spread) {
-        translate([-spread,0,0]) children(1);
+    module add_wings(span) {
+        translate([-span,0,0]) children(1);
         children(0);
-        translate([spread,0,0]) children(1);
+        translate([span,0,0]) children(1);
     }
 
 The new language doesn't support `children(...)`. Instead, module literals have a second
 formal parameter list, which lets you give a name to each shape parameter.
 So `add_wings` is written like this:
 
-    add_wings = module(spread){body;wing} {
-        translate([-spread,0,0]) wing;
+    add_wings = module(span){body;wing} {
+        translate([-span,0,0]) wing;
         body;
-        translate([spread,0,0]) wing;
+        translate([span,0,0]) wing;
     };
 
 The named formal parameters make the code easier to read.
-But mainly this gives us the ability to issue
+But primarily, this gives us the ability to issue
 error messages if too few or too many shapes are passed as arguments. We do this by
 comparing the number of shape arguments actually passed to the formal parameter list.
 For example, if you call `add_wings` with more or less than two shape arguments, you'll get an error.
@@ -237,6 +247,25 @@ You can also do this:
 
     cuboid = cube;
     cuboid([1,2,3]);
+
+#### Programming with Modules and Groups
+These language extensions make groups (of shapes) as powerful as lists (of values).
+Consider that there are several built-in operations that take lists of lists of numbers as arguments:
+eg, polyhedron and search.
+Perhaps, with these more powerful groups, we will start writing modules that operate on groups of groups of shapes,
+or on trees of shapes.
+
+If this idea takes off, then developers will become more aware of the circumstances in which
+OpenSCAD generates groups, and they will want more control over this.
+Right now, every user defined module returns a group. It is only primitive modules, like `cube`,
+which return non-groups.
+I think we should provide an ability for user-defined modules to return a non-group.
+The syntax is open for discussion. However, I'd like to open this discussion with a proposal.
+Given this definition,
+
+    mycube = module(x){} cube(x);
+
+then `mycube(2)` will return `cube(2)` (that is, it will not return a group containing a cube).
 
 ### Scripts
 A script is another kind of an entity: it is an external OpenSCAD script,
