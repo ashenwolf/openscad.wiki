@@ -103,6 +103,7 @@ removing some of the type restrictions, but we don't deal with those ideas here.
 
 Definitions exist in nested scopes. Definitions in an inner scope shadow definitions
 inherited from a surrounding scope.
+
 1. There is a "builtin" scope, containing all of the value, function and module names
    that are built in to the language. For example, "sin" is a builtin function, and
    "cube" is a builtin module. OpenSCAD also has reserved words like "function" and "if",
