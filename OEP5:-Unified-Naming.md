@@ -485,7 +485,8 @@ To review, we have reduced OEP5 to 3 entity types:
 
 Modules still have all of their funky syntax.
 
-## Functors are Generalized Modules
+## What To Do about Modules
+
 If you are defining a new shape operation,
 you no longer have to write a module, if you don't want to.
 You have a choice, you can write a function instead.
@@ -497,7 +498,7 @@ you could instead use
 
     my_shape_function(a,b,[cube(x),sphere(y)]);
 
-But there is a tradeoff, because modules two syntactic advantages over functions.
+But there is a tradeoff, because modules have two syntactic advantages over functions.
 
 (1) Modules have two argument lists, and this can make nested module calls look very pretty.
 Compare this:
@@ -518,9 +519,13 @@ In the second case, you have nested argument lists, and you have to count to det
 
 (2) Modules have this very sophisticated syntax for constructing groups of shapes in their second argument list. A `for` statement adds a variable number of shapes to the group you are constructing, adding 0 or more shapes at each iteration. An `if` statement adds a variable number of shapes to a group you are constructing, using conditional logic. You can conveniently interleave definitions and shape-generating statements. By contrast, our current list comprehension syntax is much more limited, much less expressive, and not fully compatible.
 
-I am going to separate out these two issues, and propose two more language modifications:
+I am going to separate out these issues into two orthogonal new features:
 * A "functor" is a new kind of function with two argument lists.
   Functors are generalized modules.
   They replace modules, and are also first class values.
 * I'm going to unify our list syntax and our group syntax into a combined syntax with the power of both.
   This new generalized list syntax can of course be used in conjunction with functors.
+
+## Functors are Generalized Modules
+
+## Generalized List Syntax
