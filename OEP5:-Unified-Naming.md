@@ -528,4 +528,39 @@ I am going to separate out these issues into two orthogonal new features:
 
 ## Functors are Generalized Modules
 
+In several branches of mathematics, and in a number of programming languages, a "functor"
+is a fancier, higher order, or more abstract kind of function. The exact definitions vary.
+
+In OpenSCAD, a functor is a kind of curried function where the final argument is written after the primary argument list. A typical invocation is `ftor(a,b) c`. Functors are first class values, and there are no restrictions on the types of the arguments and return values. Syntactically, though, the syntax of functor calls is designed to be backwards compatible with OpenSCAD module invocations. A chain of functor calls is right associative, so that
+
+    ftr1(a,b) ftr2(c,d) ftr3(e,f) g
+
+is grouped as
+
+    ftr1(a,b) (ftr2(c,d) (ftr3(e,f) g))
+
+Naturally, the plan is to replace all of the built-in OpenSCAD modules with either functions or functors, depending on how they are called. The transformation modules will be converted to functors, thus, as expected, you can write this:
+
+    scale([0.5,1,1.5])
+      rotate([45,45,45])
+        translate([10,20,30])
+          cube(10);
+
+The new language syntax will not support modules, per se. Instead, when converting from old to new OpenSCAD syntax, you'll convert each module to either a function or a functor.
+
+[So, what happens when a new syntax script includes an old-syntax script, and picks up some module definitions? We'll figure out something. Probably the modules become functors, and there is a hack to make functor calls work if the final argument is missing: the final argument is implicitly assumed to be an empty list. If a user defined module contains no reference to `children()`, maybe it is converted to a function.]
+
+Here's the elongate module, rewritten as a functor:
+
+    elongate = functor() all
+        [for (i = all)
+            scale([10, 1, 1]) i];
+
+Note that the final formal parameter is written *after* the main parenthesized parameter list,
+so that the formal parameters are written using the same syntax as a functor call.
+
+Generally speaking, if a module has a fixed number of shape parameters, or no shape parameters,
+you will convert it to a function, while if it has a variable length list of shape parameters,
+then you will convert it to a functor.
+
 ## Generalized List Syntax
