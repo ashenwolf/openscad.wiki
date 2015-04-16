@@ -461,7 +461,7 @@ but no shape arguments. Examples include `cube`, `sphere`, `cylinder`,
 and so on. These can now be converted to functions, with no effect on
 the syntax of how they are called. The benefit is that you can now
 treat them as values and pass them as arguments to `map`, and so on.
-(Primitive like `union`, `translate`, etc, are still modules.)
+(Primitives like `union`, `translate`, etc, are still modules.)
 
 Consider
 
@@ -484,13 +484,14 @@ To review, we have reduced OEP5 to 3 entity types:
 * Scripts
 
 Modules still have all of their funky syntax.
-But you don't have to use modules, if you don't want to.
-You have a choice, you can use functions instead.
-Instead of writing
+If you are defining a new shape operation,
+you no longer have to write a module, if you don't want to.
+You have a choice, you can write a function instead.
+Instead of calling your shape operation as
 
     my_module(a,b){cube(x);sphere(y);}
 
-you could instead be writing
+you could instead use
 
     my_shape_function(a,b,[cube(x),sphere(y)]);
 
