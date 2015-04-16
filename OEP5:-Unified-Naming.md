@@ -69,11 +69,12 @@ It provides a fresh perspective on the problems that are described in
 OpenSCAD contains a real mishmash of different syntaxes for giving names to entities,
 and for referencing named entities. All of this will be simplified and made consistent.
 The existing language is broken down to reveal five different entity types:
-1. values
-2. functions
-3. shapes
-4. modules
-5. scripts
+
+ 1. values
+ 2. functions
+ 3. shapes
+ 4. modules
+ 5. scripts
 
 There is now a single namespace for all entity names, regardless of type,
 and a consistent syntax for definitions of all named entities:
