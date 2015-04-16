@@ -432,3 +432,72 @@ And you can do this:
     listmax = function(list,i=0,n=0)
       i == len(list) ? n : max(n, listmax(list, i+1, max(list[i], n)));
 
+Actually, screw that. If shape values are part of the language, then all of the primitive
+operations on lists should be overloaded to also work on group values.
+For example, len(group) is the number of shapes in a group.
+The function `islist(x)` will return true for both groups and lists.
+Now we can write generic functions that are polymorphic across lists and groups.
+Combined with our functional programming extensions, we get:
+
+    depth = λ(x)
+      islist(x)
+      ? 1 + reduce(max, 0, map(depth, list))
+      : 0;
+
+## Functions that return Shapes as Results
+A function call that returns a shape as a result
+is now allowed to be used in a shape context.
+The two entity types Value and Shape are merged into one.
+Shapes are now values. Functions are also values.
+Keep in mind that modules are still, at this point, in their own universe.
+
+Since OpenSCAD is dynamically typed with respect to values,
+this means we won't know until runtime if a given function call,
+used in a shape context, actually resolves to a shape.
+A run-time error would need to be reported, otherwise.
+
+There are a bunch of primitive modules that have value arguments,
+but no shape arguments. Examples include `cube`, `sphere`, `cylinder`,
+and so on. These can now be converted to functions, with no effect on
+the syntax of how they are called. The benefit is that you can now
+treat them as values and pass them as arguments to `map`, and so on.
+(Primitive like `union`, `translate`, etc, are still modules.)
+
+Consider
+
+    map(cube, [1,2,3,4,5])
+
+This returns a list of cubes (not a group of cubes).
+What happens if you use a list of shapes in a shape context?
+Obviously, it should work.
+There is a runtime error if any of the list elements
+are not shapes (or lists of shapes, recursively).
+
+## Unifying Lists and Groups
+At this point, there is so little semantic difference between groups and lists
+that they might as well be unified into a single data type.
+So let's do that.
+
+To review, we have reduced OEP5 to 3 entity types:
+* Values (which includes shapes and functions; groups are now lists)
+* Modules
+* Scripts
+
+Modules still have all of their funky syntax.
+But you don't have to use modules, if you don't want to.
+You have a choice, you can use functions instead.
+Instead of writing
+
+    my_module(a,b){cube(x);sphere(y);}
+
+you could instead be writing
+
+    my_shape_function(a,b,[cube(x),sphere(y)]);
+
+But there is a tradeoff, because modules have this very sophisticated syntax for constructing groups of shapes. A `for` statement adds a variable number of shapes to the group you are constructing, adding 0 or more shapes at each iteration. An `if` statement adds a variable number of shapes to a group you are constructing, using conditional logic. You can conveniently interleave definitions and shape-generating statements. By contrast, our current list comprehension syntax is much more limited, much less expressive, and not fully compatible.
+
+This raises the question about whether we should unify our list syntax and our group syntax somehow.
+At least so that list syntax is as powerful and expressive as group syntax.
+This is where my head explodes.
+
+So the appendix ends here, for now.
