@@ -250,25 +250,6 @@ You can also do this:
     cuboid = cube;
     cuboid([1,2,3]);
 
-#### Programming with Modules and Groups
-These language extensions make groups (of shapes) as powerful as lists (of values).
-Consider that there are several built-in operations that take lists of lists of numbers as arguments:
-eg, polyhedron and search.
-Perhaps, with these more powerful groups, we will start writing modules that operate on groups of groups of shapes,
-or on trees of shapes.
-
-If this idea takes off, then developers will become more aware of the circumstances in which
-OpenSCAD generates groups, and they will want more control over this.
-Right now, every user defined module returns a group. It is only primitive modules, like `cube`,
-which return non-groups.
-I think we should provide an ability for user-defined modules to return a non-group.
-The syntax is open for discussion. However, I'd like to open this discussion with a proposal.
-Given this definition,
-
-    mycube = module(x){} cube(x);
-
-then `mycube(2)` will return `cube(2)` (that is, it will not return a group containing a cube).
-
 ### Scripts
 A script is another kind of an entity: it is an external OpenSCAD script,
 of the kind currently referenced using the `include` and `use` statements.
@@ -339,4 +320,76 @@ If a new-style script references an old-style script, then:
 If an old-style script `use`s or `include`s a new-style script, then:
 * The new script has only 1 namespace, for the 5 kinds of entities.
 * Old-style scripts do not support shape and script definitions.
-* Therefore, shape and script definitions are skipped; they are not added to any of the old script's 3 namespaces.  
+* Therefore, shape and script definitions are skipped; they are not added to any of the old script's 3 namespaces.
+
+# Appendix: Brainstorming the Future
+This appendix is *not* part of the OEP.
+It contains a set of speculative ideas inspired by the OEP,
+but there is no coherent design proposal here.
+
+## Programming with Modules and Groups
+These language extensions make groups (of shapes) as powerful as lists (of values).
+Consider that there are several built-in operations that take lists of lists of numbers as arguments:
+eg, polyhedron and search.
+Perhaps, with these more powerful groups, we will start writing modules that operate on groups of groups of shapes,
+or on trees of shapes.
+
+If this idea takes off, then developers will become more aware of the circumstances in which
+OpenSCAD generates groups, and they will want more control over this.
+Right now, every user defined module returns a group. It is only primitive modules, like `cube`,
+which return non-groups.
+I think we should provide an ability for user-defined modules to return a non-group.
+The syntax is open for discussion. However, I'd like to open this discussion with a proposal.
+Given this definition,
+
+    mycube = module(x){} cube(x);
+
+then `mycube(2)` will return `cube(2)` (that is, it will not return a group containing a cube).
+
+## Functions that take Shape as Arguments
+This OEP introduces isgroup(Shape) and grouplen(Group).
+These are operations that take a shape as an argument, and return a value.
+
+First, what does the syntax look like for passing a shape as an argument?
+
+The easy case was given in the OEP: you can pass an identifier as an argument,
+if the identifier is a shape name. Now let's look at some funkier cases:
+
+    isgroup(cube(1)) == false
+    isgroup(union(){cube(x);sphere(y);}) == false
+    isgroup({
+      cube(x);
+      sphere(y);
+      for (i=list) cube(i);
+    }) == true
+
+The point of this is just to drive home that OEP5 has 'shape expressions',
+and the syntax is moving away from being strictly C-like.
+
+Second, what are these things? They are not functions, nor are they modules.
+
+Maybe `isgroup` and `grouplen` are reserved words.
+
+Suppose a user wants to define an operation called `gdepth`,
+which takes a group as an argument, and returns the maximum depth of the tree?
+Well, it can't be done unless we extend the language.
+
+Okay, let's introduce a conservative extension, and allow functions to take shapes
+as arguments. We won't do the radical thing, which is to erase the distinction between
+shapes and values, and just consider shapes to be values. Instead, we'll keep that
+type distinction, but we will allow a one-way automatic conversion from shapes to values,
+so that there are 'shape values' in the value universe. But you still won't be able to
+write a function call in a shape context, eg at the top level of a script,
+even if that function return a shape value.
+I'm saving this more radical extension until later, because it has *consequences*.
+
+So with this conservative extension, `isgroup` and `grouplen` are just builtin functions.
+And you can do this:
+
+    gdepth = function(shape)
+      isgroup(shape)
+      ? 1 + listmax([for (i=[0:grouplen(shape)-1]) gdepth(shape[i])])
+      : 0;
+    listmax = function(list,i=0,n=0)
+      i == len(list) ? n : max(n, listmax(list, i+1, max(list[i], n)));
+
