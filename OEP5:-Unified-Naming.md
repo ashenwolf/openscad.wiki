@@ -546,9 +546,11 @@ Naturally, the plan is to replace all of the built-in OpenSCAD modules with eith
         translate([10,20,30])
           cube(10);
 
+The map and apply functions defined earlier are actually more convenient if defined as functors, with the final argument being the list. This makes it more convenient to chain together a sequence of list transformations.
+
 The new language syntax will not support modules, per se. Instead, when converting from old to new OpenSCAD syntax, you'll convert each module to either a function or a functor.
 
-[So, what happens when a new syntax script includes an old-syntax script, and picks up some module definitions? We'll figure out something. Probably the modules become functors, and there is a hack to make functor calls work if the final argument is missing: the final argument is implicitly assumed to be an empty list. If a user defined module contains no reference to `children()`, maybe it is converted to a function.]
+[So, what happens when a new syntax script includes an old-syntax script, and picks up some module definitions? If a user defined module contains no reference to `children()`, maybe it is converted to a function, otherwise it is converted to a functor. There is a hack to make functor calls work if the final argument is missing: the final argument is implicitly assumed to be an empty list.]
 
 Here's the elongate module, rewritten as a functor:
 
@@ -558,6 +560,12 @@ Here's the elongate module, rewritten as a functor:
 
 Note that the final formal parameter is written *after* the main parenthesized parameter list,
 so that the formal parameters are written using the same syntax as a functor call.
+
+This is consistent with the way that curried functions are defined in functional languages like Haskell, F#, etc. In fact, I can transliterate `elongate` into F#, and the code is nearly identical:
+
+    elongate = fun() all ->
+        [for i in all ->
+            scale([10, 1, 1]) i];
 
 Generally speaking, if a module has a fixed number of shape parameters, or no shape parameters,
 you will convert it to a function, while if it has a variable length list of shape parameters,
