@@ -559,18 +559,20 @@ The new language syntax will not support modules, per se. Instead, when converti
 
 Here's the elongate module, rewritten as a functor:
 
-    elongate = functor() all
-        [for (i = all)
-            scale([10, 1, 1]) i];
+    elongate = functor() shapes
+        [for (s = shapes)
+            scale([10, 1, 1]) s];
+
+Notice how easy it is to iterate over the children? No more `for(i=([0:$children-1])children(i)`.
 
 Note that the final formal parameter is written *after* the main parenthesized parameter list,
 so that the formal parameters are written using the same syntax as a functor call.
 
 This is consistent with the way that curried functions are defined in functional languages like Haskell, F#, etc. In fact, I can transliterate `elongate` into F#, and the code is nearly identical:
 
-    elongate = fun() all ->
-        [for i in all ->
-            scale([10, 1, 1]) i];
+    elongate = fun() shapes ->
+        [for s in shapes ->
+            scale([10, 1, 1]) s];
 
 Generally speaking, if a module has a fixed number of shape parameters, or no shape parameters,
 you will convert it to a function, while if it has a variable length list of shape parameters,
@@ -646,6 +648,27 @@ And this is a deliberate design decision. The old language, with groups and modu
     translate(v) [cube(a)]
 
 The first functor call passes a primitive shape as the final argument, while the second passes a list of one element. Similarly, when you write your own functor definition, you have a choice about whether it returns a list or it returns a non-list, and the difference is clear in the syntax. (In the old language, a module call *always* returns a group.)
+
+Here's another example, of `intersection_for` from the old language:
+
+    intersection_for(n = [1 : 6])
+    {
+        rotate([0, 0, n * 60])
+        {
+            translate([5,0,0])
+            sphere(r=12);
+        }
+    }
+
+In the new language, this is written as:
+
+    intersection()
+      [for (n = [1 : 6])
+        rotate([0, 0, n * 60])
+          translate([5, 0, 0])
+            sphere(r=12)]
+
+`intersection` is now a functor whose final argument is a list of shapes. In the example, the list is constructed explicitly as a list comprehension, using `for`. It all works out nicely.
 
 ## Other Changes
 
