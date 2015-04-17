@@ -583,13 +583,13 @@ In the new syntax, a *list* expression has the form
 
 A *generator* is a special kind of phrase that appears in *list* expressions.
 A *generator* specifies zero or more list elements to be added to the list.
-> *generator* ::= `for (`*name*`=`*expression*`)` *generator*
-> *generator* ::= `if (`*expression*`)` *generator*
-> *generator* ::= `if (`*expression*`)` *generator* `else` *generator*
-> *generator* ::= `let (`*definition-list*`)` *generator*
-> *generator* ::= `{` *statement-list* `}`
-> *generator* ::= *expression*
-> *generator* ::= `&`*expression*
+> *generator* ::= `for (`*name*`=`*expression*`)` *generator* <br>
+> *generator* ::= `if (`*expression*`)` *generator* <br>
+> *generator* ::= `if (`*expression*`)` *generator* `else` *generator* <br>
+> *generator* ::= `let (`*definition-list*`)` *generator* <br>
+> *generator* ::= `{` *statement-list* `}` <br>
+> *generator* ::= *expression* <br>
+> *generator* ::= `&`*expression* <br>
 
 ### Old Text to be Cleaned Up
 In OpenSCAD as currently defined, the outer argument list of a module call is a 'statement', which can have several forms:
