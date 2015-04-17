@@ -687,9 +687,10 @@ OpenSCAD2 is the new language described by this appendix.
 It's a large set of changes, so we need a phased implementation.
 
 1. The first phase must be to unify the namespaces.
-   This is a subset of OEP5: we won't make such a radical change to modules
-   by introducing that funky {a;b;c} formal parameter list.
-   Instead, we will keep children() and $children. No new operations on groups.
+   This is a subset of OEP5:
+   * no support for named shapes
+   * we won't radically change modules by introducing that funky {a;b;c} formal parameter list. Instead, we will keep children() and $children.
+   * No new operations on groups.
    This makes it easier for people to upgrade their code to the new syntax.
    This is the phase where we split the grammar into "old syntax" and "new syntax",
    and automatically detect which syntax is being used.
