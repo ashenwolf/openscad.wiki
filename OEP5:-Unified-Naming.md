@@ -578,7 +578,12 @@ Generally speaking, if a module has a fixed number of shape parameters, or no sh
 you will convert it to a function, while if it has a variable length list of shape parameters,
 then you will convert it to a functor.
 
+The `difference` module makes more sense if the arguments are passed differently:
+
+    difference(first) rest
+
 ## Generalized List Syntax
+
 The new list syntax is a strict superset of the old list syntax.
 It is fully upward compatible.
 A *list* expression now has the form
@@ -676,6 +681,41 @@ In the new language, this is written as:
 This is often more legible than the ?: operator.
 
 Within a statement list, a `for` statement behaves like a generator, in that all of the list elements that it generates are added to the surrounding list literal. This is so that `for` behaves consistently in statements and in list comprehensions. Previously, a `for` statement returned a group, which necessitated the invention of `intersection_for`. This change in behaviour only happens in the new syntax, it does not happen in the old syntax -- this is to preserve backward compatibility. This change was first proposed in OEP2.
+
+## Phased Implementation
+OpenSCAD2 is the new language described by this appendix.
+It's a large set of changes, so we need a phased implementation.
+
+1. The first phase must be to unify the namespaces.
+   This is a subset of OEP5: we won't make such a radical change to modules
+   by introducing that funky {a;b;c} formal parameter list.
+   Instead, we will keep children() and $children. No new operations on groups.
+   This makes it easier for people to upgrade their code to the new syntax.
+   This is the phase where we split the grammar into "old syntax" and "new syntax",
+   and automatically detect which syntax is being used.
+   This phase is the only one where we can make non-backward-compatible changes
+   to the interpretation of existing syntax: the change only affects source
+   files using the new syntax.
+   Candidates for breaking changes:
+   1. A `for` statement does not package its results into a group.
+      Instead, it inserts the shapes it generates into the surrounding group.
+      Same as OEP2, no implicit union for `for`.
+
+2. Second phase, make shapes and functions into values (but not modules).
+   Lists and groups are unified.
+   Broken down into subphases:
+   1. Functions become first class values.
+   2. Shapes are values, lists & groups are unified.
+
+3. Various additions to the syntax.
+   1. `if` expressions
+   2. generalized list notation
+
+4. Functors.
+   Modules remain in the language, but they are deprecated, and are not values.
+   Functors are added, and they are values.
+   Automatic conversion of module names to either function or functor values
+   in certain contexts.
 
 ## Conclusions
 So that's the general idea. I'm pretty sure we can transform the OEP5 language into this new language I've described in the appendix, while retaining the backwards compatibility property.
