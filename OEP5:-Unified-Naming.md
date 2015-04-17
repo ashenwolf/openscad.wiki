@@ -578,7 +578,10 @@ you will convert it to a function, while if it has a variable length list of sha
 then you will convert it to a functor.
 
 ## Generalized List Syntax
+In the new syntax, a list literal has the form
+> *list* ::= `[]` | `[`*generator*`]` | `[`*gen*`,`*gen*`]` | ...
 
+### Old Text to be Cleaned Up
 In OpenSCAD as currently defined, the outer argument list of a module call is a 'statement', which can have several forms:
 * a compound statement, `{...}`
 * a for statement, `for (i=list) statement`
