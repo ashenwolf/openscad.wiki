@@ -324,15 +324,18 @@ If an old-style script `use`s or `include`s a new-style script, then:
 * Old-style scripts do not support shape and script definitions.
 * Therefore, shape and script definitions are skipped; they are not added to any of the old script's 3 namespaces.
 
-# Appendix: Everything Is A Value
+# Appendix: OpenSCAD2--Everything Is A Value
+
 This appendix is *not* part of OEP5.
 Instead, it is a series of ideas for transforming the OEP5 into a more generalized and powerful
 programming language, where everything except for Script entities is a first class value.
-Functions, shapes and modules all become first class values.
 Backwards compatibility (I claim) is still possible.
 
 The exposition proceeds by stepwise refinement, in the order that I had the ideas.
 So the design keeps changing, right until the end.
+
+At the end, I recast what came before as OpenSCAD2, and describe a 5 stage plan
+for implementing it.
 
 ## Functions as Values
 We've discussed elsewhere the idea of turning functions into first class values.
