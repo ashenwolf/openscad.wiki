@@ -388,8 +388,7 @@ Given this definition,
 
 then `mycube(2)` will return `cube(2)` (that is, it will not return a group containing a cube).
 
-I'll have more to say about this later in a discussion of referentially transparent shape expressions.
-[I haven't written that part yet, but I think I do mostly address this issue later with functors.]
+This issue is fully resolved later, in Generalized List Notation.
 
 ## Functions that take Shape as Arguments
 The OEP5 introduces isgroup(Shape) and grouplen(Group).
@@ -484,7 +483,7 @@ At this point, there is so little semantic difference between groups and lists
 that they might as well be unified into a single data type.
 So let's do that.
 
-To review, we have reduced OEP5 to 3 entity types:
+To review, we have so far reduced OEP5 to 3 entity types:
 * Values (which includes shapes and functions; groups are now lists)
 * Modules
 * Scripts
@@ -652,6 +651,8 @@ The first functor call passes a primitive shape as the final argument, while the
 
 `if (condition) expression else expression` is now a legal expression.
 This is often more legible than the ?: operator.
+
+Within a statement list, a `for` statement behaves like a generator, in that all of the list elements that it generates are added to the surrounding list literal. Previously, a `for` statement returned a group, which necessitated the invention of `intersection_for`. This change in behaviour only happens in the new syntax, it does not happen in the old syntax -- this is to preserve backward compatibility. This change was first proposed in OEP2.
 
 ### Conclusions
 So that's the general idea. I'm pretty sure we can transform the OEP5 language into this new language I've described in the appendix, while retaining the backwards compatibility property.
