@@ -623,7 +623,7 @@ But we can say that there is an implicit `[{`...`}]` surrounding a script that c
 
 With this understanding (that an OpenSCAD script is actually a list literal), we can now state that brace notation (compound statements) only occur in the context of a *generator* within a list literal.
 
-Function calls and functor calls are just ordinary expressions that return a single value. When written as an element of a list expression, they add a single value to the list. The unwrap operator `&` is used to unwrap a list value returned by an expression, and add all of the contained elements to the list being constructed.
+Function calls and functor calls are just ordinary expressions that return a single value. When written as an element of a list expression, they add a single value to the list. There are no user-defined generator abstractions. Instead, the unwrap operator `&` is used to unwrap a list value returned by an expression, and add all of the contained elements to the list being constructed.
 
 In the old syntax, it was legal to write:
 
@@ -652,7 +652,7 @@ The first functor call passes a primitive shape as the final argument, while the
 `if (condition) expression else expression` is now a legal expression.
 This is often more legible than the ?: operator.
 
-Within a statement list, a `for` statement behaves like a generator, in that all of the list elements that it generates are added to the surrounding list literal. Previously, a `for` statement returned a group, which necessitated the invention of `intersection_for`. This change in behaviour only happens in the new syntax, it does not happen in the old syntax -- this is to preserve backward compatibility. This change was first proposed in OEP2.
+Within a statement list, a `for` statement behaves like a generator, in that all of the list elements that it generates are added to the surrounding list literal. This is so that `for` behaves consistently in statements and in list comprehensions. Previously, a `for` statement returned a group, which necessitated the invention of `intersection_for`. This change in behaviour only happens in the new syntax, it does not happen in the old syntax -- this is to preserve backward compatibility. This change was first proposed in OEP2.
 
 ### Conclusions
 So that's the general idea. I'm pretty sure we can transform the OEP5 language into this new language I've described in the appendix, while retaining the backwards compatibility property.
