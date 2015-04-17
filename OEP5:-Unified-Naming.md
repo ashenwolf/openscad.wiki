@@ -686,7 +686,7 @@ Within a statement list, a `for` statement behaves like a generator, in that all
 OpenSCAD2 is the new language described by this appendix.
 It's a large set of changes, so we need a phased implementation.
 
-1. The first phase must be to unify the namespaces.
+1. The first phase must be to unify the namespaces, and fix scoping rules.
    This is a simplified subset of OEP5:
    * no support for named shapes
    * we won't radically change modules by introducing that funky {a;b;c} formal parameter list. Instead, we will keep children() and $children.
@@ -704,22 +704,26 @@ It's a large set of changes, so we need a phased implementation.
       Instead, it inserts the shapes it generates into the surrounding group.
       Same as OEP2, no implicit union for `for`.
 
-2. Functions become first class values.
+2. Functions become first class values. Better support for functional programming.
+   `λ`, `if` expressions. 3rd party functional programming libraries.
 
-3. Shapes become values. It's now possible to give a name to a shape,
-   eg as a local variable in a function or module.
-   Lists & groups are unified.
-   Modules can take advantage of this, eg for (s = children()) ...
+3. Shapes become values.
+   * Shapes can be bound to names.
+   * Functions can take shapes as parameters, return them as results.
+   * Maybe support `difference(first) rest` as an alternate syntax.
+   * Automatic conversion of modules with no outer parameters (eg, `cube`)
+     to function values, in certain contexts.
+   * Lists & groups are unified.
+     Eg `for (s = children()) ...`
 
-4. Various additions to the syntax.
-   1. `if` expressions
-   2. generalized list notation
+4. Generalized list notation
 
 5. Functors.
    Modules remain in the language, but they are deprecated, and are not values.
    Functors are added, and they are values.
    Automatic conversion of module names to either function or functor values
    in certain contexts.
+   New built-in functors to support list transformations & functional programming: `map` and `reduce`.
 
 ## Conclusions
 So that's the general idea. I'm pretty sure we can transform the OEP5 language into this new language I've described in the appendix, while retaining the backwards compatibility property.
