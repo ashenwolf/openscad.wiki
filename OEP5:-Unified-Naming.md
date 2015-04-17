@@ -324,10 +324,15 @@ If an old-style script `use`s or `include`s a new-style script, then:
 * Old-style scripts do not support shape and script definitions.
 * Therefore, shape and script definitions are skipped; they are not added to any of the old script's 3 namespaces.
 
-# Appendix: Brainstorming the Future
-This appendix is *not* part of the OEP.
-It contains a set of speculative ideas inspired by the OEP,
-but there is no coherent design proposal here.
+# Appendix: Everything Is A Value
+This appendix is *not* part of OEP5.
+Instead, it is a series of ideas for transforming the OEP5 into a more generalized and powerful
+programming language, where everything except for Script entities is a first class value.
+Functions, shapes and modules all become first class values.
+Backwards compatibility (I claim) is still possible.
+
+The exposition proceeds by stepwise refinement, in the order that I had the ideas.
+So the design keeps changing, right until the end.
 
 ## Functions as Values
 We've discussed elsewhere the idea of turning functions into first class values.
@@ -384,14 +389,15 @@ Given this definition,
 then `mycube(2)` will return `cube(2)` (that is, it will not return a group containing a cube).
 
 I'll have more to say about this later in a discussion of referentially transparent shape expressions.
+[I haven't written that part yet, but I think I do mostly address this issue later with functors.]
 
 ## Functions that take Shape as Arguments
-This OEP introduces isgroup(Shape) and grouplen(Group).
+The OEP5 introduces isgroup(Shape) and grouplen(Group).
 These are operations that take a shape as an argument, and return a value.
 
 First, what does the syntax look like for passing a shape as an argument?
 
-The easy case was given in the OEP: you can pass an identifier as an argument,
+The easy case was given in the OEP5: you can pass an identifier as an argument,
 if the identifier is a shape name. Now let's look at some funkier cases:
 
     isgroup(cube(1)) == false
@@ -572,3 +578,17 @@ you will convert it to a function, while if it has a variable length list of sha
 then you will convert it to a functor.
 
 ## Generalized List Syntax
+
+In OpenSCAD as currently defined, the final part of a module call is a 'statement', which can have several forms:
+* a compound statement, `{...}`
+* a for statement, `for (i=list) statement`
+* an if statement, eg `if (cond) stmt else stmt`
+* a module call
+
+In the new language, the final part of a functor call is an expression, so all of the above syntactic forms will be interpreted as expressions, if they occur in an expression context. In particular, a compound statement `{...}` is now just another kind of list literal.
+
+Right now, I've just specified two list syntaxes, `[...]` and `{...}`,
+which addresses the backward compatibility problem.
+I promised a single "generalized" list syntax, but I haven't specified that yet.
+
+So that's the general idea. I'm pretty sure we can transform the OEP5 language into this new language I've described in the appendix, while retaining the backwards compatibility property.
