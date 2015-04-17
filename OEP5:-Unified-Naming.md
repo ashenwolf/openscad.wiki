@@ -563,7 +563,7 @@ Here's the elongate module, rewritten as a functor:
         [for (s = shapes)
             scale([10, 1, 1]) s];
 
-Notice how easy it is to iterate over the children? No more `for(i=([0:$children-1])children(i)`.
+Notice how easy it is to iterate over the children? No more `for (i=[0:$children-1]) children(i)`.
 
 Note that the final formal parameter is written *after* the main parenthesized parameter list,
 so that the formal parameters are written using the same syntax as a functor call.
