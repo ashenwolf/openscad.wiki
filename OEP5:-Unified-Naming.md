@@ -687,10 +687,11 @@ OpenSCAD2 is the new language described by this appendix.
 It's a large set of changes, so we need a phased implementation.
 
 1. The first phase must be to unify the namespaces.
-   This is a subset of OEP5:
+   This is a simplified subset of OEP5:
    * no support for named shapes
    * we won't radically change modules by introducing that funky {a;b;c} formal parameter list. Instead, we will keep children() and $children.
    * No new operations on groups.
+
    This makes it easier for people to upgrade their code to the new syntax.
    This is the phase where we split the grammar into "old syntax" and "new syntax",
    and automatically detect which syntax is being used.
@@ -702,17 +703,18 @@ It's a large set of changes, so we need a phased implementation.
       Instead, it inserts the shapes it generates into the surrounding group.
       Same as OEP2, no implicit union for `for`.
 
-2. Second phase, make shapes and functions into values (but not modules).
-   Lists and groups are unified.
-   Broken down into subphases:
-   1. Functions become first class values.
-   2. Shapes are values, lists & groups are unified.
+2. Functions become first class values.
 
-3. Various additions to the syntax.
+3. Shapes become values. It's now possible to give a name to a shape,
+   eg as a local variable in a function or module.
+   Lists & groups are unified.
+   Modules can take advantage of this, eg for (s = children()) ...
+
+4. Various additions to the syntax.
    1. `if` expressions
    2. generalized list notation
 
-4. Functors.
+5. Functors.
    Modules remain in the language, but they are deprecated, and are not values.
    Functors are added, and they are values.
    Automatic conversion of module names to either function or functor values
