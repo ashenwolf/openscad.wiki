@@ -579,7 +579,7 @@ then you will convert it to a functor.
 
 ## Generalized List Syntax
 
-In OpenSCAD as currently defined, the final part of a module call is a 'statement', which can have several forms:
+In OpenSCAD as currently defined, the outer argument list of a module call is a 'statement', which can have several forms:
 * a compound statement, `{...}`
 * a for statement, `for (i=list) statement`
 * an if statement, eg `if (cond) stmt else stmt`
@@ -597,5 +597,12 @@ contains list elements that are added to a list under construction.
 I want to clean this up, so that in the new syntax, you always write `[...]`
 when a list is to be generated, and `{...}` just encloses list elements that
 are added to a containing list literal. Not specified yet.
+
+What I think might work is this: if you take an arbitrary OpenSCAD compound
+statement `{...}`, and convert the outermost braces to brackets, then you
+will get a valid list literal. But now some list literals have commas as
+element separators, while other list literals have semicolons. Maybe we
+can choose one and standardize on that for the new language, so that there
+is a single consistent list literal syntax again?
 
 So that's the general idea. I'm pretty sure we can transform the OEP5 language into this new language I've described in the appendix, while retaining the backwards compatibility property.
