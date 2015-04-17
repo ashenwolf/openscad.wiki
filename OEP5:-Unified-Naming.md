@@ -591,4 +591,11 @@ Right now, I've just specified two list syntaxes, `[...]` and `{...}`,
 which addresses the backward compatibility problem.
 I promised a single "generalized" list syntax, but I haven't specified that yet.
 
+Also, there is a referential transparency problem, where `{...}` has different
+meanings in different contexts: sometimes it constructs a list, sometimes it just
+contains list elements that are added to a list under construction.
+I want to clean this up, so that in the new syntax, you always write `[...]`
+when a list is to be generated, and `{...}` just encloses list elements that
+are added to a containing list literal. Not specified yet.
+
 So that's the general idea. I'm pretty sure we can transform the OEP5 language into this new language I've described in the appendix, while retaining the backwards compatibility property.
