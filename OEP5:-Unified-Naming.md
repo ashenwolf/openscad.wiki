@@ -654,5 +654,6 @@ This is often more legible than the ?: operator.
 
 Within a statement list, a `for` statement behaves like a generator, in that all of the list elements that it generates are added to the surrounding list literal. This is so that `for` behaves consistently in statements and in list comprehensions. Previously, a `for` statement returned a group, which necessitated the invention of `intersection_for`. This change in behaviour only happens in the new syntax, it does not happen in the old syntax -- this is to preserve backward compatibility. This change was first proposed in OEP2.
 
-### Conclusions
+## Conclusions
 So that's the general idea. I'm pretty sure we can transform the OEP5 language into this new language I've described in the appendix, while retaining the backwards compatibility property.
+But it will be a ton of work, and much prototyping to work out the details.
