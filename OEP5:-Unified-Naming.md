@@ -699,6 +699,7 @@ It's a large set of changes, so we need a phased implementation.
    to the interpretation of existing syntax: the change only affects source
    files using the new syntax.
    Candidates for breaking changes:
+
    1. A `for` statement does not package its results into a group.
       Instead, it inserts the shapes it generates into the surrounding group.
       Same as OEP2, no implicit union for `for`.
