@@ -578,7 +578,9 @@ you will convert it to a function, while if it has a variable length list of sha
 then you will convert it to a functor.
 
 ## Generalized List Syntax
-In the new syntax, a *list* expression has the form
+The new list syntax is a strict superset of the old list syntax.
+It is fully upward compatible.
+A *list* expression now has the form
 > *list* ::= `[]` | `[`*generator*`]` | `[`*generator*`,`*generator*`]` | ...
 
 A *generator* is a special kind of phrase that appears in *list* expressions.
@@ -591,31 +593,65 @@ A *generator* specifies zero or more list elements to be added to the list.
 > *generator* ::= *expression* <br>
 > *generator* ::= `&`*expression* <br>
 
-### Old Text to be Cleaned Up
-In OpenSCAD as currently defined, the outer argument list of a module call is a 'statement', which can have several forms:
-* a compound statement, `{...}`
-* a for statement, `for (i=list) statement`
-* an if statement, eg `if (cond) stmt else stmt`
-* a module call
+Much of this syntax will be familiar from the existing list comprehension syntax. You are now allowed to specify a comma separated list of 'comprehensions' (which are now called generators). The `if` generator now has an optional `else` clause.
 
-In the new language, the final part of a functor call is an expression, so all of the above syntactic forms will be interpreted as expressions, if they occur in an expression context. In particular, a compound statement `{...}` is now just another kind of list literal.
+The `{}` generator is a new addition to list syntax. It's just an OpenSCAD compound statement, and it adds new elements to the list in the same way that compound statements add new shapes to a group in the old language. For a specific example, `{a;b;c;}` is a generator that adds 3 elements to the list under construction. When combined with `for`, `for(i=L){a(i);b(i);c(i);}` is a generator that adds 3 elements for each member of `L`.
 
-Right now, I've just specified two list syntaxes, `[...]` and `{...}`,
-which addresses the backward compatibility problem.
-I promised a single "generalized" list syntax, but I haven't specified that yet.
+This combination (a `for` generator combined with a `{}` generator) eliminates the need for `flatten` in a lot of code that produces arguments for `polyhedron`. For example:
 
-Also, there is a referential transparency problem, where `{...}` has different
-meanings in different contexts: sometimes it constructs a list, sometimes it just
-contains list elements that are added to a list under construction.
-I want to clean this up, so that in the new syntax, you always write `[...]`
-when a list is to be generated, and `{...}` just encloses list elements that
-are added to a containing list literal. Not specified yet.
+    r = 10;
+    h = 20;
+    w = 2;
+    s = 2;
+    step = 4;
+    vertices = [for (a=[0:step:360]) {
+      [r*cos(a), r*sin(a), 0];
+      [r*cos(a), r*sin(a), h + s*sin(a*6)];
+      [(r-w)*cos(a), (r-w)*sin(a), h + s*sin(a*6)];
+      [(r-w)*cos(a), (r-w)*sin(a), 0];
+    }];
+    nv = 4*360/step;
+    indices = [for (a=[0:360/step]) {
+      [(4*a+0)%nv, (4*a+1)%nv, (4*a+5)%nv, (4*a+4)%nv];
+      [(4*a+1)%nv, (4*a+2)%nv, (4*a+6)%nv, (4*a+5)%nv];
+      [(4*a+2)%nv, (4*a+3)%nv, (4*a+7)%nv, (4*a+6)%nv];
+      [(4*a+3)%nv, (4*a+0)%nv, (4*a+4)%nv, (4*a+7)%nv];
+    }];
+    polyhedron(vertices, indices);
 
-What I think might work is this: if you take an arbitrary OpenSCAD compound
-statement `{...}`, and convert the outermost braces to brackets, then you
-will get a valid list literal. But now some list literals have commas as
-element separators, while other list literals have semicolons. Maybe we
-can choose one and standardize on that for the new language, so that there
-is a single consistent list literal syntax again?
+The top level syntax of an OpenSCAD script hasn't changed: it is still a *statement-list*.
+But we can say that there is an implicit `[{`...`}]` surrounding a script that converts it into a list literal: that's what produces the top-level list when OpenSCAD generates the CSG tree.
 
+With this understanding (that an OpenSCAD script is actually a list literal), we can now state that brace notation (compound statements) only occur in the context of a *generator* within a list literal.
+
+Function calls and functor calls are just ordinary expressions that return a single value. When written as an element of a list expression, they add a single value to the list. The unwrap operator `&` is used to unwrap a list value returned by an expression, and add all of the contained elements to the list being constructed.
+
+In the old syntax, it was legal to write:
+
+    union() { cube(a); sphere(b); }
+
+That's not legal syntax anymore. `union` is now a functor, and the final argument of a functor is required to be an ordinary expression. A compound statement is not an expression. So you need to write a list literal instead:
+
+    union() [cube(a), sphere(b)]
+
+or
+
+    union() [{
+        cube(a);
+        sphere(b);
+    }]
+
+And this is a deliberate design decision. The old language, with groups and modules, was vague about when groups got generated, and the programmer didn't have much control over this. The new language, with lists and functors, is very precise: lists are generated when `[...]` syntax is used. So there is now a semantic difference between these two functor calls:
+
+    translate(v) cube(a)
+    translate(v) [cube(a)]
+
+The first functor call passes a primitive shape as the final argument, while the second passes a list of one element. Similarly, when you write your own functor definition, you have a choice about whether it returns a list or it returns a non-list, and the difference is clear in the syntax. (In the old language, a module call *always* returns a group.)
+
+## Other Changes
+
+`if (condition) expression else expression` is now a legal expression.
+This is often more legible than the ?: operator.
+
+### Conclusions
 So that's the general idea. I'm pretty sure we can transform the OEP5 language into this new language I've described in the appendix, while retaining the backwards compatibility property.
