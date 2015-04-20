@@ -19,14 +19,14 @@ To do this, we'll focus on improving OpenSCAD's abstraction mechanisms. In a pro
   for all object types (including shapes).
   This replaces 3 separate syntaxes for naming values, functions and modules.
 * **simple and regular scoping rules** <br>
-  The scoping rules for named values are so complex and counterintuitive that they've never been
-  successfully documented. We will fix the scoping rules, so that they are simple and predictable
-  (lexical scoping), and so that the same rules apply to all names.
+  The scoping rules for named values are very complex, and are largely undocumented. We will fix the scoping rules, so that they are simple and predictable
+  (lexical scoping), and so that the same rules apply uniformly to all names.
 * **a better design for `include` and `use`**
 * **better error reporting** <br>
   We'll now report errors if you accidently define the same name twice in the same scope,
   or refer to a name that isn't defined, or pass the wrong number of arguments
-  to a function or module.
+  to a function or module. Errors detected in an external library script will have the
+  correct file name/line number.
 
 This project requires changes to syntax, and the deprecation of some existing syntax, but this will be done:
 * without breaking backward compatibility with existing source code. The old syntax will still work,
@@ -36,10 +36,19 @@ This project requires changes to syntax, and the deprecation of some existing sy
 
 This is a large project that will be split into five phases:
 
-1. First we unify the namespaces, fix the scoping rules,
+1. We unify the namespaces, fix the scoping rules,
    and introduce a unified syntax for definitions.
    The mechanism for referencing external scripts (`include` and `use`)
-   will be redesigned to fix lexical scoping violations, and support qualified references.
+   is redesigned to fix lexical scoping violations, and support qualified references.
+   New syntax:
+   * `name = entity;` and `(let name=entity)...`: unified definition syntax
+   * anonymous function literals
+   * anonymous module literals
+   * anonymous library script literals, with:
+     * `use `*script*
+     * *script*`.`*identifier*
+     * *script*`(`name1=val1,...`)` -- execute script with some definitions overridden
+
    We will split the grammar into "old syntax" and "new syntax",
    and automatically detect which syntax is being used.
    This phase is the only one where we can make non-backward-compatible changes
