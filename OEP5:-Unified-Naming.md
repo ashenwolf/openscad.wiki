@@ -46,10 +46,10 @@ This is a large project that will be split into five phases:
    * anonymous function literals
    * anonymous module literals
    * anonymous library script literals, with:
-     * `use `*script*`;` &mdash; import names into current scope
-     * *script*`;` &mdash; add geometry to current group
+     * `use `*script*`;` &mdash; import top-level names into current scope
      * *script*`.`*identifier* &mdash; qualified reference
-     * *script*`(`name1=val1,...`)` &mdash; execute script with some definitions overridden
+     * *script*`;` &mdash; evaluate geometry
+     * *script*`(`name1=val1,...`);` &mdash; evaluate geometry with some definitions overridden
 
    We will split the grammar into "old syntax" and "new syntax",
    and automatically detect which syntax is being used.
@@ -63,18 +63,25 @@ This is a large project that will be split into five phases:
       Same as OEP2, no implicit union for `for`.
 
 2. **Function are Values** <br>
-   Functions become first class values. Better support for functional programming.
-   `λ`, `if` expressions. 3rd party functional programming libraries.
+   Functions become first class values.
+   Better support for functional programming & 3rd party functional programming libraries.
+   New syntax:
+   * f(x)(y) &mdash; because functions can return functions
+   * function literals are expressions, function values are true closures
+   * `λ` expressions
+   * `if` expressions
 
-3. **Shapes are values** <br>
+3. **Shapes are values**
    * Shapes can be bound to names.
    * Functions can take shapes as parameters, return them as results.
-   * Maybe support `difference(first) rest` as an alternate syntax.
    * Automatic conversion of modules with no outer parameters (eg, `cube`)
      to function values, in certain contexts.
    * Lists & groups are unified, semantically. Groups are just lists of shapes,
      and support all of the list operations.
      Eg `for (s = children()) ...`
+   * new syntax:
+     * shape expressions are statements. (bare identifiers, function calls)
+     * Maybe support `difference(first) rest` as an alternate syntax.
 
 4. **Generalized List Notation** <br>
    The `[...]` syntax for constructing lists
@@ -92,6 +99,9 @@ This is a large project that will be split into five phases:
    Module names are automatically converted to either function or functor values
    in certain contexts.
    New built-in functors to support list transformations & functional programming: `map` and `reduce`.
+   New syntax:
+   * functor literals
+   * functor calls are expressions
 
 # Phase 1: Unified Naming
 Problems:
