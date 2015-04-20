@@ -74,8 +74,8 @@ This is a large project that will be split into five phases:
    they are functions, that can take any types of values as arguments, return
    any type of value as a result. 
    Modules remain in the language, but they are deprecated, and are not values.
-   Existing module definitions can be replaced by either function or functor definitions,
-   as appropriate.
+   Users can replace existing module definitions with either function or functor definitions,
+   as desired.
    Module names are automatically converted to either function or functor values
    in certain contexts.
    New built-in functors to support list transformations & functional programming: `map` and `reduce`.
