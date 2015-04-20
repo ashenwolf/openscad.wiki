@@ -36,7 +36,8 @@ This project requires changes to syntax, and the deprecation of some existing sy
 
 This is a large project that will be split into five phases:
 
-1. We unify the namespaces, fix the scoping rules,
+1. **Unified Naming** <br>
+   We unify the namespaces, fix the scoping rules,
    and introduce a unified syntax for definitions.
    The mechanism for referencing external scripts (`include` and `use`)
    is redesigned to fix lexical scoping violations, and support qualified references.
@@ -45,9 +46,10 @@ This is a large project that will be split into five phases:
    * anonymous function literals
    * anonymous module literals
    * anonymous library script literals, with:
-     * `use `*script*
-     * *script*`.`*identifier*
-     * *script*`(`name1=val1,...`)` -- execute script with some definitions overridden
+     * `use `*script*`;` &mdash; import names into current scope
+     * *script*`;` &mdash; add geometry to current group
+     * *script*`.`*identifier* &mdash; qualified reference
+     * *script*`(`name1=val1,...`)` &mdash; execute script with some definitions overridden
 
    We will split the grammar into "old syntax" and "new syntax",
    and automatically detect which syntax is being used.
@@ -60,10 +62,11 @@ This is a large project that will be split into five phases:
       Instead, it inserts the shapes it generates into the surrounding group.
       Same as OEP2, no implicit union for `for`.
 
-2. Functions become first class values. Better support for functional programming.
+2. **Function are Values** <br>
+   Functions become first class values. Better support for functional programming.
    `λ`, `if` expressions. 3rd party functional programming libraries.
 
-3. Shapes become values.
+3. **Shapes are values** <br>
    * Shapes can be bound to names.
    * Functions can take shapes as parameters, return them as results.
    * Maybe support `difference(first) rest` as an alternate syntax.
@@ -73,11 +76,12 @@ This is a large project that will be split into five phases:
      and support all of the list operations.
      Eg `for (s = children()) ...`
 
-4. Generalized list notation. The `[...]` syntax for constructing lists
+4. **Generalized List Notation** <br>
+   The `[...]` syntax for constructing lists
    will be generalized so that it has the same expressive power
    as the `group(){...}` syntax for constructing groups of shapes.
 
-5. Functors.
+5. **Functors** <br>
    Functors are functions that support the invocation syntax of modules:
    eg `scale(s) translate(t) cube(c)`. Other than the invocation syntax,
    they are functions, that can take any types of values as arguments, return
