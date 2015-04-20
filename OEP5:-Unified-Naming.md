@@ -4,7 +4,7 @@ The twin goals of this project are:
  1. to make OpenSCAD easier to use;
  2. to make OpenSCAD more expressive and powerful, not by adding complexity and piling on features, but by making the core language simpler and more uniform, and by removing restrictions on how language elements can be composed together to create larger components.
 
-To do this, we'll focus on improving OpenSCAD's abstraction mechanisms. In a programming language, abstraction mechanisms are the definitional mechanisms used to define new things in terms of existing things. The specific improvements are:
+To do this, we'll focus on improving OpenSCAD's abstraction mechanisms. In a programming language, abstraction mechanisms are the mechanisms used to define new things in terms of existing things. The specific improvements are:
 * **everything is a first class value** <br>
   Any object can be passed as an argument to a function or returned as a result,
   including functions, shapes and modules.
@@ -36,14 +36,11 @@ This project requires changes to syntax, and the deprecation of some existing sy
 
 This is a large project that will be split into five phases:
 
-1. The first phase must be to unify the namespaces, and fix scoping rules.
-   This is a simplified subset of OEP5:
-   * no support for named shapes
-   * we won't radically change modules by introducing that funky {a;b;c} formal parameter list. Instead, we will keep children() and $children.
-   * No new operations on groups.
-
-   This makes it easier for people to upgrade their code to the new syntax.
-   This is the phase where we split the grammar into "old syntax" and "new syntax",
+1. First we unify the namespaces, fix the scoping rules,
+   and introduce a unified syntax for definitions.
+   The mechanism for referencing external scripts (`include` and `use`)
+   will be redesigned to fix lexical scoping violations, and support qualified references.
+   We will split the grammar into "old syntax" and "new syntax",
    and automatically detect which syntax is being used.
    This phase is the only one where we can make non-backward-compatible changes
    to the interpretation of existing syntax: the change only affects source
@@ -63,20 +60,24 @@ This is a large project that will be split into five phases:
    * Maybe support `difference(first) rest` as an alternate syntax.
    * Automatic conversion of modules with no outer parameters (eg, `cube`)
      to function values, in certain contexts.
-   * Lists & groups are unified.
+   * Lists & groups are unified, semantically.
      Eg `for (s = children()) ...`
 
-4. Generalized list notation
+4. Generalized list notation.
 
 5. Functors.
+   Functors are functions that support the invocation syntax of modules:
+   eg `scale(s) translate(t) cube(c)`. Other than the invocation syntax,
+   they are functions, that can take any types of values as arguments, return
+   any type of value as a result. 
    Modules remain in the language, but they are deprecated, and are not values.
-   Functors are added, and they are values.
-   Automatic conversion of module names to either function or functor values
+   Existing module definitions can be replaced by either function or functor definitions,
+   as appropriate.
+   Module names are automatically converted to either function or functor values
    in certain contexts.
    New built-in functors to support list transformations & functional programming: `map` and `reduce`.
 
-
-# OEP5: Unified Naming
+# Phase 1: Unified Naming
 Problems:
 * OpenSCAD has multiple disjoint namespaces for variables, functions and modules.
   As a result, it is currently impossible to pass a function as an argument to another function,
