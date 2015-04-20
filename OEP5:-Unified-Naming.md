@@ -1,3 +1,22 @@
+# OEP5: Simplicity and Expressive Power
+
+The twin goals of this project are:
+ 1. to make OpenSCAD easier to use;
+ 2. to make OpenSCAD more expressive and powerful, not by adding complexity and piling on features, but by making the core language simpler and more uniform, and by removing restrictions on how language elements can be composed together to create larger components.
+
+To do this, we'll focus on improving OpenSCAD's abstraction mechanisms. In a programming language, abstraction mechanisms are the definitional mechanisms used to define new things in terms of existing things. In OpenSCAD, this means:
+* named constants (aka "assignment statements"), eg `pi = 3.1416;` and `let (k = f(x)) ...`
+* function definitions
+* module definitions
+* the `include` and `use` directives
+* the mechanisms for specifying ordered sequences of objects: list syntax, that specifies sequences of values using `,` `for` `if` and `let`; and the statement syntax, that specifies sequences of shapes using `;` `for` `if` and assignment.
+
+This project requires changes to syntax, and the deprecation of some existing syntax, but this will be done:
+* without breaking backward compatibility with existing source code; and
+* without changing the essential character of OpenSCAD syntax that users have grown familiar with.
+
+This is a large project that will be split into five phases:
+
 # OEP5: Unified Naming
 Problems:
 * OpenSCAD has multiple disjoint namespaces for variables, functions and modules.
