@@ -4,18 +4,76 @@ The twin goals of this project are:
  1. to make OpenSCAD easier to use;
  2. to make OpenSCAD more expressive and powerful, not by adding complexity and piling on features, but by making the core language simpler and more uniform, and by removing restrictions on how language elements can be composed together to create larger components.
 
-To do this, we'll focus on improving OpenSCAD's abstraction mechanisms. In a programming language, abstraction mechanisms are the definitional mechanisms used to define new things in terms of existing things. In OpenSCAD, this means:
-* named constants (aka "assignment statements"), eg `pi = 3.1416;` and `let (k = f(x)) ...`
-* function definitions
-* module definitions
-* the `include` and `use` directives
-* the mechanisms for specifying ordered sequences of objects: list syntax, that specifies sequences of values using `,` `for` `if` and `let`; and the statement syntax, that specifies sequences of shapes using `;` `for` `if` and assignment.
+To do this, we'll focus on improving OpenSCAD's abstraction mechanisms. In a programming language, abstraction mechanisms are the definitional mechanisms used to define new things in terms of existing things. The specific improvements are:
+* **everything is a first class value** <br>
+  Any object can be passed as an argument to a function or returned as a result,
+  including functions, shapes and modules.
+* **unify groups with lists** <br>
+  Now that shapes are values, it makes sense to unify groups (of shapes) and lists (of values)
+  into a single data type. The syntax for constructing groups and lists will also be unified.
+* **unified namespace** <br>
+  OpenSCAD currently has three disjoint namespaces, for values, functions and modules.
+  These will be collapsed into one namespace.
+* **unified syntax for definitions** <br>
+  There will be a single syntax for defining named objects, and it will work uniformly
+  for all object types (including shapes).
+  This replaces 3 separate syntaxes for naming values, functions and modules.
+* **simple and regular scoping rules** <br>
+  The scoping rules for named values are so complex and counterintuitive that they've never been
+  successfully documented. We will fix the scoping rules, so that they are simple and predictable
+  (lexical scoping), and so that the same rules apply to all names.
+* **a better design for `include` and `use`**
+* **better error reporting** <br>
+  We'll now report errors if you accidently define the same name twice in the same scope,
+  or refer to a name that isn't defined, or pass the wrong number of arguments
+  to a function or module.
 
 This project requires changes to syntax, and the deprecation of some existing syntax, but this will be done:
-* without breaking backward compatibility with existing source code; and
+* without breaking backward compatibility with existing source code. The old syntax will still work,
+  but you'll have access to new language features and improved semantics if you upgrade your script
+  to use the new syntax, which won't be difficult.
 * without changing the essential character of OpenSCAD syntax that users have grown familiar with.
 
 This is a large project that will be split into five phases:
+1. The first phase must be to unify the namespaces, and fix scoping rules.
+   This is a simplified subset of OEP5:
+   * no support for named shapes
+   * we won't radically change modules by introducing that funky {a;b;c} formal parameter list. Instead, we will keep children() and $children.
+   * No new operations on groups.
+
+   This makes it easier for people to upgrade their code to the new syntax.
+   This is the phase where we split the grammar into "old syntax" and "new syntax",
+   and automatically detect which syntax is being used.
+   This phase is the only one where we can make non-backward-compatible changes
+   to the interpretation of existing syntax: the change only affects source
+   files using the new syntax.
+   Candidates for breaking changes:
+
+   1. A `for` statement does not package its results into a group.
+      Instead, it inserts the shapes it generates into the surrounding group.
+      Same as OEP2, no implicit union for `for`.
+
+2. Functions become first class values. Better support for functional programming.
+   `λ`, `if` expressions. 3rd party functional programming libraries.
+
+3. Shapes become values.
+   * Shapes can be bound to names.
+   * Functions can take shapes as parameters, return them as results.
+   * Maybe support `difference(first) rest` as an alternate syntax.
+   * Automatic conversion of modules with no outer parameters (eg, `cube`)
+     to function values, in certain contexts.
+   * Lists & groups are unified.
+     Eg `for (s = children()) ...`
+
+4. Generalized list notation
+
+5. Functors.
+   Modules remain in the language, but they are deprecated, and are not values.
+   Functors are added, and they are values.
+   Automatic conversion of module names to either function or functor values
+   in certain contexts.
+   New built-in functors to support list transformations & functional programming: `map` and `reduce`.
+
 
 # OEP5: Unified Naming
 Problems:
