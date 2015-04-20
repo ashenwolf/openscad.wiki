@@ -60,10 +60,13 @@ This is a large project that will be split into five phases:
    * Maybe support `difference(first) rest` as an alternate syntax.
    * Automatic conversion of modules with no outer parameters (eg, `cube`)
      to function values, in certain contexts.
-   * Lists & groups are unified, semantically.
+   * Lists & groups are unified, semantically. Groups are just lists of shapes,
+     and support all of the list operations.
      Eg `for (s = children()) ...`
 
-4. Generalized list notation.
+4. Generalized list notation. The `[...]` syntax for constructing lists
+   will be generalized so that it has the same expressive power
+   as the `group(){...}` syntax for constructing groups of shapes.
 
 5. Functors.
    Functors are functions that support the invocation syntax of modules:
