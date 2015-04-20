@@ -35,6 +35,7 @@ This project requires changes to syntax, and the deprecation of some existing sy
 * without changing the essential character of OpenSCAD syntax that users have grown familiar with.
 
 This is a large project that will be split into five phases:
+
 1. The first phase must be to unify the namespaces, and fix scoping rules.
    This is a simplified subset of OEP5:
    * no support for named shapes
