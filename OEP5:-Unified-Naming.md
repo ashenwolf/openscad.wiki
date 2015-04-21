@@ -42,7 +42,7 @@ This is a large project that will be split into five phases:
    The mechanism for referencing external scripts (`include` and `use`)
    is redesigned to fix lexical scoping violations, and support qualified references.
    New syntax:
-   * `name = entity;` and `(let name=entity)...`: unified definition syntax
+   * `name = entity;` and `let (name=entity)...`: unified definition syntax
    * anonymous function literals
    * anonymous module literals
    * anonymous library script literals, with:
@@ -80,13 +80,15 @@ This is a large project that will be split into five phases:
      and support all of the list operations.
      Eg `for (s = children()) ...`
    * new syntax:
-     * shape expressions are statements. (bare identifiers, function calls)
+     * shape expressions are statements. (names, function calls)
      * Maybe support `difference(first) rest` as an alternate syntax.
 
 4. **Generalized List Notation** <br>
    The `[...]` syntax for constructing lists
    will be generalized so that it has the same expressive power
    as the `group(){...}` syntax for constructing groups of shapes.
+   The old group syntax can't be made to work in an expression context,
+   so it will be deprecated (once modules are deprecated).
 
 5. **Functors** <br>
    Functors are functions that support the invocation syntax of modules:
@@ -94,14 +96,17 @@ This is a large project that will be split into five phases:
    they are functions, that can take any types of values as arguments, return
    any type of value as a result. 
    Modules remain in the language, but they are deprecated, and are not values.
+   (Module definition & instantiation syntax only works at the statement level,
+   not at the expression level.)
    Users can replace existing module definitions with either function or functor definitions,
    as desired.
-   Module names are automatically converted to either function or functor values
-   in certain contexts.
-   New built-in functors to support list transformations & functional programming: `map` and `reduce`.
+   
    New syntax:
    * functor literals
    * functor calls are expressions
+   * Module names are automatically converted to either function or functor values
+     in expression contexts.
+   * New built-in functors to support list transformations & functional programming: `map` and `reduce`.
 
 # Phase 1: Unified Naming
 Problems:
