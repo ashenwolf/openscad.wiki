@@ -109,6 +109,18 @@ This is a large project that will be split into five phases:
      in expression contexts.
    * New built-in functors to support list transformations & functional programming: `map` and `reduce`.
 
+6. **Scripts are Values** <br>
+   We introduced script entities at stage 1 for referencing external library script files.
+   For consistency and completeness, script entities should be first class values.
+   We introduce a script literal syntax:
+
+    script{ a=42; s="hello"; }
+
+   The inside of a script literal is any statement list that could appear at the top level.
+   Script values can be used like Python dictionaries to solve a modelling problem that is
+   repeatedly discussed on the mailing list. There is a desire to describe models
+   using a dictionary of name/value pairs.
+
 # Phase 1: Unified Naming
 Problems:
 * OpenSCAD has multiple disjoint namespaces for variables, functions and modules.
