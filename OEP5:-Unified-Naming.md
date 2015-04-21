@@ -826,7 +826,7 @@ It's a large set of changes, so we need a phased implementation.
    * Functions can take shapes as parameters, return them as results.
    * Maybe support `difference(first) rest` as an alternate syntax.
    * Automatic conversion of modules with no outer parameters (eg, `cube`)
-     to function values, in certain contexts.
+     to function values, in expression contexts.
    * Lists & groups are unified.
      Eg `for (s = children()) ...`
 
@@ -836,7 +836,7 @@ It's a large set of changes, so we need a phased implementation.
    Modules remain in the language, but they are deprecated, and are not values.
    Functors are added, and they are values.
    Automatic conversion of module names to either function or functor values
-   in certain contexts.
+   in expression contexts.
    New built-in functors to support list transformations & functional programming: `map` and `reduce`.
 
 ## Conclusions
