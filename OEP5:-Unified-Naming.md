@@ -96,7 +96,8 @@ This is a large project that will be split into five phases:
    they are functions, that can take any types of values as arguments, return
    any type of value as a result. 
    Modules remain in the language, but they are deprecated, and are not values.
-   (Module definition & instantiation syntax only works at the statement level,
+   (Functor literals and functor calls are expressions, and work anywhere.
+   By contrast, module definition & instantiation syntax only works at the statement level,
    not at the expression level.)
    Users can replace existing module definitions with either function or functor definitions,
    as desired.
