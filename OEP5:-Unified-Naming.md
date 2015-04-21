@@ -119,7 +119,7 @@ This is a large project that will be split into five phases:
    The inside of a script literal is any statement list that could appear at the top level.
    Script values can be used like Python dictionaries to solve a modelling problem that is
    repeatedly discussed on the mailing list. There is a desire to describe models
-   using a dictionary of name/value pairs.
+   using dictionaries of name/value pairs.
 
 # Phase 1: Unified Naming
 Problems:
