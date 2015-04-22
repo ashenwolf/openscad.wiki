@@ -76,7 +76,7 @@ This is a large project that will be split into six phases:
    * Shapes can be bound to names.
    * Functions can take shapes as parameters, return them as results.
    * Automatic conversion of modules with no outer parameters (eg, `cube`)
-     to function values, in certain contexts.
+     to function values, in expression contexts.
    * Lists & groups are unified, semantically. Groups are just lists of shapes,
      and support all of the list operations.
      Eg `for (s = children()) ...`
