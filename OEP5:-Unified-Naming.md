@@ -104,8 +104,8 @@ This is a large project that will be split into six phases:
    as desired.
    
    New syntax:
-   * functor literals
-   * functor calls are expressions
+   * functor literals: `functor(`*parameters*`)` *final-parameter* *expression*
+   * functor calls are expressions: ftor(a,b) c
    * Module names are automatically converted to either function or functor values
      in expression contexts.
    * New built-in functors to support list transformations & functional programming: `map` and `reduce`.
@@ -121,7 +121,7 @@ This is a large project that will be split into six phases:
    Package values can be used like Python dictionaries to solve a modelling problem that is
    repeatedly discussed on the mailing list. If you have several modules with long parameter lists,
    and the same parameters are repeated across modules, then you can replace each repeated
-   parameter sequence with a package, and then pass the package as the argument.
+   parameter sequence with a package argument.
 
 # Phase 1: Unified Naming
 Problems:
