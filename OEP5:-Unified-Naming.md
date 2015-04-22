@@ -131,6 +131,85 @@ This is a large project that will be split into six phases:
 
 # Phase 1: Unified Naming
 # Phase 2: Functions are Values
+
+We've discussed elsewhere the usefulness of first class functions for geometric modelling.
+It has come up in the context of generalized extrusion.
+
+In Phase 1, we overcame the principal barriers to making this possible.
+We put function names and value names into a single namespace,
+and introduced the syntax for function literals.
+Now we need to finish the job.
+
+## Technical requirements for treating functions as values
+
+Functions are **first class values**: they can be passed as arguments, returned as results.
+This means function literals are promoted to expressions in the grammar.
+
+Function values are **closures**.
+A function literal can 'capture' a local variable from an enclosing function,
+and preserve the value of this local variable after the inner function value
+has been returned by the outer function. Here's a pretty synthetic example:
+
+    add = function(x) function(y) x + y;
+
+So `add(2)` returns a function that adds 2 to its argument.
+Eg, `add(2)(3)` returns `5`.
+
+Function values are **printed as source code** that reconstructs
+the original function.
+* Primitive functions like `sin` are printed as their names.
+* User-defined functions are printed as function literals.
+  If the function is a closure that has captured the values of local variables
+  from a surrounding scope, then a `let` expression containing the captured bindings
+  precedes the function literal. For example, from the previous example, the function
+  returned by `add(2)` might be printed as `let(x=2)function(y)x+y`.
+* Recursive functions must be printed correctly (don't go into an infinite loop by
+  traversing a cyclic data structure). Probably the function value will contain
+  a reference to its original syntax tree.
+
+## Social implications of treating functions as values
+
+Once we do this, then we open ourselves up to the world of higher order functional
+programming, and all of the useful idioms associated with that.
+(A "higher order function" is a function that takes one or more functions as arguments.)
+This will lead to people writing 3rd party functional programming libraries,
+and people attempting to use those libraries.
+
+The two most popular and useful of the higher order functions are 'map' and 'reduce'.
+Even people who aren't functional programmers may have heard of Google's map/reduce technology.
+So these names may already be familiar. I propose to define `map` and `reduce` in a library.
+
+    // MCAD/functional.scad
+
+    map = function(f, list) [for (i=list) f(i)];
+
+    reduce = function(f, z, list, i=0)
+      len(list) == 0 ? z : reduce(f, f(z, list[i]), list, i+1);
+
+When using these functions, you are typically using function literals
+for the first argument. For example,
+
+    // add up a list of numbers
+    sum = function(list) reduce(function(x,y)x+y, 0, list)
+
+The keyword `function` is quite verbose in this context.
+Other functional languages let you use `λ` or `\` as a shorter alternative.
+So that's what I propose.
+
+    // add up a list of numbers
+    sum = λ(list) reduce(λ(x,y)x+y, 0, list)
+
+Functional programming languages use `if`..`then`..`else`..
+as the syntax for conditional expressions.
+This is often easier to read than ..`?`..`:`..,
+especially for large functions.
+So I propose to add this syntax as well.
+
+In summary, here's some additional syntax that I propose
+to provide better support for functional programming:
+   * `λ` expressions
+   * `if` expressions
+
 # Phase 3: Shapes are Values
 # Phase 4: Generalized List Notation
 # Phase 5: Functors
