@@ -118,10 +118,17 @@ This is a large project that will be split into six phases:
     package{ a=42; s="hello"; }
 
    The inside of a package literal is any statement list that could appear at the top level.
-   Package values can be used like Python dictionaries to solve a modelling problem that is
-   repeatedly discussed on the mailing list. If you have several modules with long parameter lists,
-   and the same parameters are repeated across modules, then you can replace each repeated
-   parameter sequence with a package argument.
+   Package values are very useful for geometric modelling:
+
+   1. If a model contains a large number of parameters, then these parameters can be grouped
+      into a package hierarchy, and referenced like this: `model.component.subcomponent.height`.
+      The modules for such a model can have shorter parameter lists, with package parameters
+      instead of long lists of numeric parameters.
+   2. A package can encapsulate both the geometry of a model, and its parameters, in a single value.
+      So, using a package value, you can both render the model's geometry, and query its parameters.
+      And you can clone the model with altered parameters. This leads to a nice style of programming.
+      Furthermore, all of the OpenSCAD models on Thingiverse are already structured like this,
+      as package files.
 
 # Phase 1: Unified Naming
 Problems:
