@@ -186,6 +186,9 @@ So these names may already be familiar. I propose to define `map` and `reduce` i
     reduce = function(f, z, list, i=0)
       len(list) == 0 ? z : reduce(f, f(z, list[i]), list, i+1);
 
+[This is the best we can do in phase 2. In phase 5, I'll argue that `map` and `reduce`
+are more convenient if defined as *functors*.]
+
 When using these functions, you are typically using function literals
 for the first argument. For example,
 
