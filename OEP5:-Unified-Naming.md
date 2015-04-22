@@ -123,6 +123,27 @@ This is a large project that will be split into six phases:
 
    The inside of a package literal is any statement list that could appear at the top level.
    Package values are very useful for geometric modelling:
+   * They can encapsulate a set of parameters for defining a model,
+     and organize those parameters in a hierarchy,
+     using dotted names like `model.component.subcomponent.param`.
+   * They can encapsulate a model's geometry together with its parameters, so that functions
+     can render a model's geometry and query its parameters using the same value.
+
+# Phase 1: Unified Naming
+# Phase 2: Functions are Values
+# Phase 3: Shapes are Values
+# Phase 4: Generalized List Notation
+# Phase 5: Functors
+# Phase 6: Packages are Values
+
+We introduced packages at stage 1 for referencing external library files.
+For consistency and completeness, packages should be first class values.
+We introduce a package literal syntax:
+
+    package{ a=42; s="hello"; }
+
+The inside of a package literal is any statement list that could appear at the top level.
+Package values are very useful for geometric modelling:
 
    1. If a model contains a large number of parameters, then these parameters can be grouped
       into a package hierarchy, and referenced like this: `model.component.subcomponent.height`.
@@ -134,12 +155,24 @@ This is a large project that will be split into six phases:
       Furthermore, all of the OpenSCAD models on Thingiverse are already structured like this,
       as package files.
 
-# Phase 1: Unified Naming
-# Phase 2: Functions are Values
-# Phase 3: Shapes are Values
-# Phase 4: Generalized List Notation
-# Phase 5: Functors
-# Phase 6: Packages are Values
+Programming with package values might superficially resemble object oriented programming,
+but in fact, it is much simpler.
+* First, OpenSCAD remains a declarative language.
+  By contrast, in OOP, there are objects with state, which update their state in response to messages.
+  This means you have to understand object identity: there can be two objects with the same state
+  but different identities, which might be updated differently in the future.
+  This leads to two different kinds of equality, for which there are typically at least two
+  different equality operators.
+  To understand an object, you have to know who 'owns' it, who holds its object reference,
+  and who might be updating it in the future.
+* OOP languages typically have a distinction between classes and instances, which we don't need here.
+  We don't need inheritance or delegation.
+* To understand a package value is very simple: you print it using `echo`,
+  and everything needed to understand the package is printed as OpenSCAD source code.
+  There is no hidden or extra information needed to understand it, such as object identity,
+  or the complex inheritance relations between classes in a class hierarchy.
+* In OOP languages, you generally cannot print an object like this.
+  One barrier is the existence of cyclic data structures, which are impossible in OpenSCAD.
 
 -------------------------------------
 -------------------------------------
