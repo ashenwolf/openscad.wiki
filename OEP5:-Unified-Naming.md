@@ -135,6 +135,23 @@ This is a large project that will be split into six phases:
       as package files.
 
 # Phase 1: Unified Naming
+# Phase 2: Functions are Values
+# Phase 3: Shapes are Values
+# Phase 4: Generalized List Notation
+# Phase 5: Functors
+# Phase 6: Packages are Values
+
+-------------------------------------
+-------------------------------------
+-------------------------------------
+
+# Previous Drafts, Soon to be Deleted
+
+-------------------------------------
+-------------------------------------
+-------------------------------------
+
+# Phase 1: Unified Naming
 Problems:
 * OpenSCAD has multiple disjoint namespaces for variables, functions and modules.
   As a result, it is currently impossible to pass a function as an argument to another function,
