@@ -34,22 +34,23 @@ This project requires changes to syntax, and the deprecation of some existing sy
   to use the new syntax, which won't be difficult.
 * without changing the essential character of OpenSCAD syntax that users have grown familiar with.
 
-This is a large project that will be split into five phases:
+This is a large project that will be split into six phases:
 
 1. **Unified Naming** <br>
    We unify the namespaces, fix the scoping rules,
    and introduce a unified syntax for definitions.
-   The mechanism for referencing external scripts (`include` and `use`)
+   The mechanism for referencing library files (`include` and `use`)
    is redesigned to fix lexical scoping violations, and support qualified references.
    New syntax:
-   * `name = entity;` and `let (name=entity)...`: unified definition syntax
-   * anonymous function literals
-   * anonymous module literals
-   * anonymous library script literals, with:
-     * `use `*script*`;` &mdash; import top-level names into current scope
-     * *script*`.`*identifier* &mdash; qualified reference
-     * *script*`;` &mdash; evaluate geometry
-     * *script*`(`name1=val1,...`);` &mdash; evaluate geometry with some definitions overridden
+   * unified definition syntax: `name = entity;` and `let (name=entity)...`
+   * anonymous function: `function(`*parameters*`)` *expression*
+   * anonymous module: `module(`*parameters*`)` *statement*
+   * contents of a library file: `package("MCAD/math.scad")`
+     * `use `*package*`;` &mdash; import top-level names into current scope
+     * *package*`.`*identifier* &mdash; qualified reference to a top-level name
+     * *package*`;` &mdash; evaluate top-level geometry
+     * *package*`(`name1=val1,...`)` &mdash; customize by overriding top-level definitions,
+       yielding a new package
 
    We will split the grammar into "old syntax" and "new syntax",
    and automatically detect which syntax is being used.
@@ -109,17 +110,18 @@ This is a large project that will be split into five phases:
      in expression contexts.
    * New built-in functors to support list transformations & functional programming: `map` and `reduce`.
 
-6. **Scripts are Values** <br>
-   We introduced script entities at stage 1 for referencing external library script files.
-   For consistency and completeness, script entities should be first class values.
-   We introduce a script literal syntax:
+6. **Packages are Values** <br>
+   We introduced packages at stage 1 for referencing external library files.
+   For consistency and completeness, packages should be first class values.
+   We introduce a package literal syntax:
 
-    script{ a=42; s="hello"; }
+    package{ a=42; s="hello"; }
 
-   The inside of a script literal is any statement list that could appear at the top level.
-   Script values can be used like Python dictionaries to solve a modelling problem that is
-   repeatedly discussed on the mailing list. There is a desire to describe models
-   using dictionaries of name/value pairs.
+   The inside of a package literal is any statement list that could appear at the top level.
+   Package values can be used like Python dictionaries to solve a modelling problem that is
+   repeatedly discussed on the mailing list. If you have several modules with long parameter lists,
+   and the same parameters are repeated across modules, then you can replace each repeated
+   parameter sequence with a package, and then pass the package as the argument.
 
 # Phase 1: Unified Naming
 Problems:
