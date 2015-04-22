@@ -34,6 +34,8 @@ This project requires changes to syntax, and the deprecation of some existing sy
   to use the new syntax, which won't be difficult.
 * without changing the essential character of OpenSCAD syntax that users have grown familiar with.
 
+All of the new value types (function values, etc) will be printable using `echo`. Eg, echoing a function prints a function literal (as valid OpenSCAD source code). Debugability is a goal.
+
 This is a large project that will be split into six phases:
 
 1. **Unified Naming** <br>
@@ -64,17 +66,19 @@ This is a large project that will be split into six phases:
       Same as OEP2, no implicit union for `for`.
 
 2. **Function are Values** <br>
-   Functions become first class values.
+   Functions are first class values: they can be passed as arguments, returned as results.
+   Function values are closures, and can be printed using `echo`.
    Better support for functional programming & 3rd party functional programming libraries.
    New syntax:
    * f(x)(y) &mdash; because functions can return functions
-   * function literals are expressions, function values are true closures
+   * function literals are expressions
    * `λ` expressions
    * `if` expressions
 
 3. **Shapes are values**
    * Shapes can be bound to names.
    * Functions can take shapes as parameters, return them as results.
+   * Shape values can be printed using `echo`; output is source code, like "Display CSG Tree...".
    * Automatic conversion of modules with no outer parameters (eg, `cube`)
      to function values, in expression contexts.
    * Lists & groups are unified, semantically. Groups are just lists of shapes,
