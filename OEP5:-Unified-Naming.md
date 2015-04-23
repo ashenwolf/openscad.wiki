@@ -233,8 +233,9 @@ so that they have the combined power of list comprehensions and statement syntax
 The new list syntax is a strict superset of the old list syntax.
 It is fully upward compatible.
 A *list* expression now has the form
-> *list* ::= `[]` | `[`*generator-list* `,`? `]`
+> *list* ::= `[]` | `[`*generator-list* `,`? `]` <br>
 > *generator-list* ::= *generator* | *generator-list*`,` *generator*
+
 Note the optional trailing `,`: `[a,b,c]` and `[a,b,c,]` are equivalent.
 
 A *generator* is a special kind of phrase that appears in *list* expressions.
@@ -266,8 +267,9 @@ very useful when combined with `if` and `for`.
 
 I will give two accounts of the syntax of `{...}` generators.
 The first is:
-> *generator* ::= `{}` | `{`*generator-sequence* `;`? `}`
+> *generator* ::= `{}` | `{`*generator-sequence* `;`? `}` <br>
 > *generator-sequence* ::= *generator* | *generator-sequence*`;` *generator*
+
 Note the optional trailing `;`: `{a;b;c}` and `{a;b;c;}` are equivalent;
 both add 3 elements to the list under construction.
 
