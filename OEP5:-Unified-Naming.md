@@ -222,7 +222,7 @@ to provide better support for functional programming:
 OpenSCAD statement lists are actually a very sophisticated syntax for constructing groups of shapes.
 * A `for` statement adds a variable number of shapes to the group you are constructing, adding 0 or more shapes at each iteration. (Assuming OEP2.)
 * An `if` statement adds a variable number of shapes to a group you are constructing, using conditional logic.
-* You can conveniently interleave definitions and shape-generating statements.
+* You can interleave definitions and shape-generating statements.
 
 But statement syntax is not available inside of expressions.
 And our current list comprehension syntax is much less expressive.
