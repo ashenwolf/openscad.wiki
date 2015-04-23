@@ -219,7 +219,7 @@ to provide better support for functional programming:
 # Phase 4: Generalized List Notation
 
 OpenSCAD statement lists are actually a very sophisticated syntax for constructing groups of shapes.
-* A `for` statement adds a variable number of shapes to the group you are constructing, adding 0 or more shapes at each iteration.
+* A `for` statement adds a variable number of shapes to the group you are constructing, adding 0 or more shapes at each iteration. (Assuming OEP2.)
 * An `if` statement adds a variable number of shapes to a group you are constructing, using conditional logic.
 * You can conveniently interleave definitions and shape-generating statements.
 
@@ -246,7 +246,7 @@ A *generator* specifies zero or more list elements to be added to the list.
 
 Much of this syntax will be familiar from the existing list comprehension syntax. You are now allowed to specify a comma separated list of 'comprehensions' (which are now called generators). The `if` generator now has an optional `else` clause.
 
-The `{}` generator is a new addition to list syntax. It's just an OpenSCAD compound statement, and it adds new elements to the list in the same way that compound statements add new shapes to a group in the old language. For a specific example, `{a;b;c;}` is a generator that adds 3 elements to the list under construction. When combined with `for`,
+The `{}` generator is a new addition to list syntax. It's just an OpenSCAD compound statement, and it adds new elements to the list in the same way that compound statements add new shapes to a group in the old language. (Inside a `{}` generator, we assume the OEP2 semantics of `for`.) E.g., `{a;b;c;}` is a generator that adds 3 elements to the list under construction. When combined with `for`,
 
     for (i=L) {
         a(i);
@@ -277,6 +277,8 @@ This combination (a `for` generator combined with a `{}` generator) eliminates t
       [(4*a+3)%nv, (4*a+0)%nv, (4*a+4)%nv, (4*a+7)%nv];
     }];
     polyhedron(vertices, indices);
+
+Function calls and functor calls are just ordinary expressions that return a single value. When written as an element of a list expression, they add a single value to the list. There are no user-defined generator abstractions. Instead, the unwrap operator `&` is used to unwrap a list value returned by an expression, and add all of the contained elements to the list being constructed.
 
 # Phase 5: Functors
 # Phase 6: Packages are Values
@@ -943,8 +945,6 @@ The top level syntax of an OpenSCAD script hasn't changed: it is still a *statem
 But we can say that there is an implicit `[{`...`}]` surrounding a script that converts it into a list literal: that's what produces the top-level list when OpenSCAD generates the CSG tree.
 
 With this understanding (that an OpenSCAD script is actually a list literal), we can now state that brace notation (compound statements) only occur in the context of a *generator* within a list literal.
-
-Function calls and functor calls are just ordinary expressions that return a single value. When written as an element of a list expression, they add a single value to the list. There are no user-defined generator abstractions. Instead, the unwrap operator `&` is used to unwrap a list value returned by an expression, and add all of the contained elements to the list being constructed.
 
 In the old syntax, it was legal to write:
 
