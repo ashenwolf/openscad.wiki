@@ -233,21 +233,58 @@ so that they have the combined power of list comprehensions and statement syntax
 The new list syntax is a strict superset of the old list syntax.
 It is fully upward compatible.
 A *list* expression now has the form
-> *list* ::= `[]` | `[`*generator*`]` | `[`*generator*`,`*generator*`]` | ...
+> *list* ::= `[]` | `[`*generator-list* `,`? `]`
+> *generator-list* ::= *generator* | *generator-list*`,` *generator*
+Note the optional trailing `,`: `[a,b,c]` and `[a,b,c,]` are equivalent.
 
 A *generator* is a special kind of phrase that appears in *list* expressions.
 A *generator* specifies zero or more list elements to be added to the list.
+> *generator* ::= *expression* <br>
+> *generator* ::= `&`*expression* <br>
 > *generator* ::= `for (`*name*`=`*expression*`)` *generator* <br>
 > *generator* ::= `if (`*expression*`)` *generator* <br>
 > *generator* ::= `if (`*expression*`)` *generator* `else` *generator* <br>
 > *generator* ::= `let (`*definition-list*`)` *generator* <br>
-> *generator* ::= `{` *statement-list* `}` <br>
-> *generator* ::= *expression* <br>
-> *generator* ::= `&`*expression* <br>
+> *generator* ::= *name* `=` *expression*
+> *generator* ::= `{`...`}` <br>
 
-Much of this syntax will be familiar from the existing list comprehension syntax. You are now allowed to specify a comma separated list of 'comprehensions' (which are now called generators). The `if` generator now has an optional `else` clause.
+When an *expression* is used as a generator, the single value it returns
+is added to the list. There are no user-defined generator abstractions.
+Instead, the unwrap operator `&` is used to unwrap a list value returned
+by an expression, and add all of the contained elements to the list
+being constructed.
 
-The `{}` generator is a new addition to list syntax. It's just an OpenSCAD compound statement, and it adds new elements to the list in the same way that compound statements add new shapes to a group in the old language. (Inside a `{}` generator, we assume the OEP2 semantics of `for`.) E.g., `{a;b;c;}` is a generator that adds 3 elements to the list under construction. When combined with `for`,
+The `for`, `if` and `let` generators are familiar from list comprehensions.
+The `if` generator now has an optional `else` clause.
+
+A definition is a generator. It doesn't generate any elements, instead it
+introduces a local definition whose scope is the remainder of the generator-list.
+
+The `{...}` generator adds zero or more elements to the list being constructed.
+Like a C compound statement, it's not much use at the top level, but it is
+very useful when combined with `if` and `for`.
+
+I will give two accounts of the syntax of `{...}` generators.
+The first is:
+> *generator* ::= `{}` | `{`*generator-sequence* `;`? `}`
+> *generator-sequence* ::= *generator* | *generator-sequence*`;` *generator*
+Note the optional trailing `;`: `{a;b;c}` and `{a;b;c;}` are equivalent;
+both add 3 elements to the list under construction.
+
+The above account only includes "modern" syntax; it doesn't include
+backward-compatibility syntax. Here is the second account:
+> *generator* ::= `{` *statement-list* `}`
+In other words, `{...}` is just a traditional OpenSCAD compound statement.
+This version of the syntax doesn't include the provision for dropping the
+final `;`, but it does include two things:
+* module invocations
+* `if (`*expression*`)`*expression`; else `*generator*
+
+The second item shows that, for backwards compatibility, we allow a `;`
+to precede an `else`.
+
+For example, `{a;b;c}` is a generator that adds 3 elements to the list.
+When combined with `for`,
 
     for (i=L) {
         a(i);
@@ -257,7 +294,9 @@ The `{}` generator is a new addition to list syntax. It's just an OpenSCAD compo
 
 is a generator that adds 3 elements for each member of `L`.
 
-This combination (a `for` generator combined with a `{}` generator) eliminates the need for `flatten` in a lot of code that produces arguments for `polyhedron`. For example:
+This combination (a `for` generator combined with a `{}` generator)
+eliminates the need for `flatten` in a lot of code that produces arguments
+for `polyhedron`. For example:
 
     r = 10;
     h = 20;
@@ -278,8 +317,6 @@ This combination (a `for` generator combined with a `{}` generator) eliminates t
       [(4*a+3)%nv, (4*a+0)%nv, (4*a+4)%nv, (4*a+7)%nv];
     }];
     polyhedron(vertices, indices);
-
-Function calls and functor calls are just ordinary expressions that return a single value. When written as an element of a list expression, they add a single value to the list. There are no user-defined generator abstractions. Instead, the unwrap operator `&` is used to unwrap a list value returned by an expression, and add all of the contained elements to the list being constructed.
 
 # Phase 5: Functors
 # Phase 6: Packages are Values
