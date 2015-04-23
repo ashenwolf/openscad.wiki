@@ -227,6 +227,23 @@ We introduce a package literal syntax:
     package{ a=42; s="hello"; }
 
 The inside of a package literal is any statement list that could appear at the top level.
+To summarize, a package is a sequence of definitions and geometry expressions.
+A package can either be loaded from a `*.scad` file, or written as a literal expression.
+
+*Technically*,
+* A package expression like `package("MCAD/math.scad")` or `package{foo=42;}`
+  denotes a *package entity* which is not a value.
+  This is basically a compile time constant, where the compiler knows all of the
+  names defined by the package at compile time.
+* A package entity can be bound
+  to a name using a definition without losing its identity.
+  Eg, `math=package("MCAD/math.scad")`.
+* The argument to `use` is required to be a package entity. It isn't a general expression.
+* If a package entity is used in an expression context, then it is automatically
+  converted to a package value. This conversion to a value is the new thing added
+  in Phase 6.
+* Also, package values must be printable using `echo`, as OpenSCAD source code.
+
 Package values are very useful for geometric modelling:
 
    1. If a model contains a large number of parameters, then these parameters can be grouped
