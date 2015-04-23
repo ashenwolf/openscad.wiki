@@ -242,6 +242,10 @@ A *generator* is a special kind of phrase that appears in *list* expressions.
 A *generator* specifies zero or more list elements to be added to the list.
 > *generator* ::= *expression* <br>
 > *generator* ::= `&`*expression* <br>
+> *generator* ::= `*`*generator* <br>
+> *generator* ::= `!`*generator* <br>
+> *generator* ::= `#`*generator* <br>
+> *generator* ::= `%`*generator* <br>
 > *generator* ::= `for (`*name*`=`*expression*`)` *generator* <br>
 > *generator* ::= `if (`*expression*`)` *generator* <br>
 > *generator* ::= `if (`*expression*`)` *generator* `else` *generator* <br>
@@ -254,6 +258,9 @@ is added to the list. There are no user-defined generator abstractions.
 Instead, the unwrap operator `&` is used to unwrap a list value returned
 by an expression, and add all of the contained elements to the list
 being constructed.
+
+Since we have decided to unify groups and lists,
+the `*` `!` `#` and `%` operators need to be available in lists.
 
 The `for`, `if` and `let` generators are familiar from list comprehensions.
 The `if` generator now has an optional `else` clause.
@@ -276,6 +283,7 @@ both add 3 elements to the list under construction.
 The above account only includes "modern" syntax; it doesn't include
 backward-compatibility syntax. Here is the second account:
 > *generator* ::= `{` *statement-list* `}`
+
 In other words, `{...}` is just a traditional OpenSCAD compound statement.
 This version of the syntax doesn't include the provision for dropping the
 final `;`, but it does include two things:
