@@ -217,6 +217,67 @@ to provide better support for functional programming:
 
 # Phase 3: Shapes are Values
 # Phase 4: Generalized List Notation
+
+OpenSCAD statement lists are actually a very sophisticated syntax for constructing groups of shapes.
+* A `for` statement adds a variable number of shapes to the group you are constructing, adding 0 or more shapes at each iteration.
+* An `if` statement adds a variable number of shapes to a group you are constructing, using conditional logic.
+* You can conveniently interleave definitions and shape-generating statements.
+
+But statement syntax is not available inside of expressions.
+And our current list comprehension syntax is much less expressive.
+
+The goal of Generalized List Notation is to extend list expressions
+so that they have the combined power of list comprehensions and statement syntax.
+
+The new list syntax is a strict superset of the old list syntax.
+It is fully upward compatible.
+A *list* expression now has the form
+> *list* ::= `[]` | `[`*generator*`]` | `[`*generator*`,`*generator*`]` | ...
+
+A *generator* is a special kind of phrase that appears in *list* expressions.
+A *generator* specifies zero or more list elements to be added to the list.
+> *generator* ::= `for (`*name*`=`*expression*`)` *generator* <br>
+> *generator* ::= `if (`*expression*`)` *generator* <br>
+> *generator* ::= `if (`*expression*`)` *generator* `else` *generator* <br>
+> *generator* ::= `let (`*definition-list*`)` *generator* <br>
+> *generator* ::= `{` *statement-list* `}` <br>
+> *generator* ::= *expression* <br>
+> *generator* ::= `&`*expression* <br>
+
+Much of this syntax will be familiar from the existing list comprehension syntax. You are now allowed to specify a comma separated list of 'comprehensions' (which are now called generators). The `if` generator now has an optional `else` clause.
+
+The `{}` generator is a new addition to list syntax. It's just an OpenSCAD compound statement, and it adds new elements to the list in the same way that compound statements add new shapes to a group in the old language. For a specific example, `{a;b;c;}` is a generator that adds 3 elements to the list under construction. When combined with `for`,
+
+    for (i=L) {
+        a(i);
+        b(i);
+        c(i);
+    }
+
+is a generator that adds 3 elements for each member of `L`.
+
+This combination (a `for` generator combined with a `{}` generator) eliminates the need for `flatten` in a lot of code that produces arguments for `polyhedron`. For example:
+
+    r = 10;
+    h = 20;
+    w = 2;
+    s = 2;
+    step = 4;
+    vertices = [for (a=[0:step:360]) {
+      [r*cos(a), r*sin(a), 0];
+      [r*cos(a), r*sin(a), h + s*sin(a*6)];
+      [(r-w)*cos(a), (r-w)*sin(a), h + s*sin(a*6)];
+      [(r-w)*cos(a), (r-w)*sin(a), 0];
+    }];
+    nv = 4*360/step;
+    indices = [for (a=[0:360/step]) {
+      [(4*a+0)%nv, (4*a+1)%nv, (4*a+5)%nv, (4*a+4)%nv];
+      [(4*a+1)%nv, (4*a+2)%nv, (4*a+6)%nv, (4*a+5)%nv];
+      [(4*a+2)%nv, (4*a+3)%nv, (4*a+7)%nv, (4*a+6)%nv];
+      [(4*a+3)%nv, (4*a+0)%nv, (4*a+4)%nv, (4*a+7)%nv];
+    }];
+    polyhedron(vertices, indices);
+
 # Phase 5: Functors
 # Phase 6: Packages are Values
 
@@ -878,47 +939,6 @@ The `difference` module makes more sense if the arguments are passed differently
 
 ## Generalized List Syntax
 
-The new list syntax is a strict superset of the old list syntax.
-It is fully upward compatible.
-A *list* expression now has the form
-> *list* ::= `[]` | `[`*generator*`]` | `[`*generator*`,`*generator*`]` | ...
-
-A *generator* is a special kind of phrase that appears in *list* expressions.
-A *generator* specifies zero or more list elements to be added to the list.
-> *generator* ::= `for (`*name*`=`*expression*`)` *generator* <br>
-> *generator* ::= `if (`*expression*`)` *generator* <br>
-> *generator* ::= `if (`*expression*`)` *generator* `else` *generator* <br>
-> *generator* ::= `let (`*definition-list*`)` *generator* <br>
-> *generator* ::= `{` *statement-list* `}` <br>
-> *generator* ::= *expression* <br>
-> *generator* ::= `&`*expression* <br>
-
-Much of this syntax will be familiar from the existing list comprehension syntax. You are now allowed to specify a comma separated list of 'comprehensions' (which are now called generators). The `if` generator now has an optional `else` clause.
-
-The `{}` generator is a new addition to list syntax. It's just an OpenSCAD compound statement, and it adds new elements to the list in the same way that compound statements add new shapes to a group in the old language. For a specific example, `{a;b;c;}` is a generator that adds 3 elements to the list under construction. When combined with `for`, `for(i=L){a(i);b(i);c(i);}` is a generator that adds 3 elements for each member of `L`.
-
-This combination (a `for` generator combined with a `{}` generator) eliminates the need for `flatten` in a lot of code that produces arguments for `polyhedron`. For example:
-
-    r = 10;
-    h = 20;
-    w = 2;
-    s = 2;
-    step = 4;
-    vertices = [for (a=[0:step:360]) {
-      [r*cos(a), r*sin(a), 0];
-      [r*cos(a), r*sin(a), h + s*sin(a*6)];
-      [(r-w)*cos(a), (r-w)*sin(a), h + s*sin(a*6)];
-      [(r-w)*cos(a), (r-w)*sin(a), 0];
-    }];
-    nv = 4*360/step;
-    indices = [for (a=[0:360/step]) {
-      [(4*a+0)%nv, (4*a+1)%nv, (4*a+5)%nv, (4*a+4)%nv];
-      [(4*a+1)%nv, (4*a+2)%nv, (4*a+6)%nv, (4*a+5)%nv];
-      [(4*a+2)%nv, (4*a+3)%nv, (4*a+7)%nv, (4*a+6)%nv];
-      [(4*a+3)%nv, (4*a+0)%nv, (4*a+4)%nv, (4*a+7)%nv];
-    }];
-    polyhedron(vertices, indices);
-
 The top level syntax of an OpenSCAD script hasn't changed: it is still a *statement-list*.
 But we can say that there is an implicit `[{`...`}]` surrounding a script that converts it into a list literal: that's what produces the top-level list when OpenSCAD generates the CSG tree.
 
@@ -970,9 +990,6 @@ In the new language, this is written as:
 `intersection` is now a functor whose final argument is a list of shapes. In the example, the list is constructed explicitly as a list comprehension, using `for`. It all works out nicely.
 
 ## Other Changes
-
-`if (condition) expression else expression` is now a legal expression.
-This is often more legible than the ?: operator.
 
 Within a statement list, a `for` statement behaves like a generator, in that all of the list elements that it generates are added to the surrounding list literal. This is so that `for` behaves consistently in statements and in list comprehensions. Previously, a `for` statement returned a group, which necessitated the invention of `intersection_for`. This change in behaviour only happens in the new syntax, it does not happen in the old syntax -- this is to preserve backward compatibility. This change was first proposed in OEP2.
 
