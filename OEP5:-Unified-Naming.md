@@ -230,7 +230,7 @@ The inside of a package literal is any statement list that could appear at the t
 To summarize, a package is a sequence of definitions and geometry expressions.
 A package can either be loaded from a `*.scad` file, or written as a literal expression.
 
-*Technically*,
+Technically,
 * A package expression like `package("MCAD/math.scad")` or `package{foo=42;}`
   denotes a *package entity* which is not a value.
   This is basically a compile time constant, where the compiler knows all of the
@@ -239,9 +239,13 @@ A package can either be loaded from a `*.scad` file, or written as a literal exp
   to a name using a definition without losing its identity.
   Eg, `math=package("MCAD/math.scad")`.
 * The argument to `use` is required to be a package entity. It isn't a general expression.
+  Eg, `use math;`.
 * If a package entity is used in an expression context, then it is automatically
   converted to a package value. This conversion to a value is the new thing added
   in Phase 6.
+* When dot notation is applied to a package value (`PkgExpr.ID`),
+  then the entity bound to `ID` is also converted to a value
+  (it loses its special powers as an entity).
 * Also, package values must be printable using `echo`, as OpenSCAD source code.
 
 Package values are very useful for geometric modelling:
