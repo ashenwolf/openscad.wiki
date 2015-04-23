@@ -246,7 +246,7 @@ A *generator* specifies zero or more list elements to be added to the list.
 > *generator* ::= `if (`*expression*`)` *generator* <br>
 > *generator* ::= `if (`*expression*`)` *generator* `else` *generator* <br>
 > *generator* ::= `let (`*definition-list*`)` *generator* <br>
-> *generator* ::= *name* `=` *expression*
+> *generator* ::= *name* `=` *expression* <br>
 > *generator* ::= `{`...`}` <br>
 
 When an *expression* is used as a generator, the single value it returns
