@@ -204,11 +204,12 @@ So that's what I propose.
     // add up a list of numbers
     sum = λ(list) reduce(λ(x,y)x+y, 0, list)
 
-Functional programming languages use `if`..`then`..`else`..
+Most functional programming languages use `if`..`then`..`else`..
 as the syntax for conditional expressions.
 This is often easier to read than ..`?`..`:`..,
 especially for large functions.
-So I propose to add this syntax as well.
+So I propose to add this syntax:
+> *expr* ::= `if (`*expr*`)` *expr* `else` *expr*
 
 In summary, here's some additional syntax that I propose
 to provide better support for functional programming:
