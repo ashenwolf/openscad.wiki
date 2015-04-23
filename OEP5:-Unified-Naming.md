@@ -133,7 +133,9 @@ This is a large project that will be split into six phases:
 # Phase 2: Functions are Values
 
 We've discussed elsewhere the usefulness of first class functions for geometric modelling.
-It has come up in the context of generalized extrusion.
+It has come up in the context of generalized extrusion;
+see [[OEP1: Generalized extrusion module]]
+and [[OEP3: Function Values and Variable Scoping improvements]].
 
 In Phase 1, we overcame the principal barriers to making this possible.
 We put function names and value names into a single namespace,
