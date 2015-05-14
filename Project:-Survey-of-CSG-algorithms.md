@@ -11,6 +11,11 @@ There is a large number of papers about the topic of CSG and related algorithms.
 * Implement prototypes that could be tested inside the OpenSCAD framework
 * Evaluate how more advanced modeling techniques could be realized with each algorithm (e.g. minkowski sums, convex hulls)
 
+## Future Opportunities
+* Smoothing/fillets of intersection edges
+    * http://implicitcad.org
+    * http://www.iquilezles.org/www/articles/smin/smin.htm
+
 ## Expected Outcome
 
 * A document/paper containing the CSG algorithm survey and how it relates to OpenSCAD-specific issues.
