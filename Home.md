@@ -4,7 +4,7 @@ This is work in progress. Feel free to contribute!
 # Overview
 
 * [FAQ - Frequently Asked Questions](Frequently Asked Questions)
-* [[Google Summer of Code 2014]]
+* [[Google Summer of Code 2015]]
 * [[Development HOWTO]]
 * [[Ideas for Development Tasks]]
 * [[OpenSCAD Enhancement Proposals]]
