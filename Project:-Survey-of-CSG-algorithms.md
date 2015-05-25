@@ -51,6 +51,7 @@ of a Constructive Solid Geometry Description in Web-based Rendering Environments
 * [OpenCASCADE](http://www.opencascade.org) (see also [OCE](https://github.com/tpaviot/oce), [PythonOCC](http://www.pythonocc.org), [Cadmium](https://github.com/jay3sh/cadmium), [CADQuery](https://github.com/dcowden/cadquery) )
 * [CSGTool](https://github.com/sshirokov/csgtool)
 * [csg.js](https://github.com/evanw/csg.js)
+* [csgjs-cpp](https://github.com/dabroz/csgjs-cpp)
 * [ThreeCSG](https://github.com/chandlerprall/ThreeCSG)
 
 ### Related software and other resources
