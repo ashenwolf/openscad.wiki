@@ -112,6 +112,25 @@ Now, we _could_ add all kinds of sugar to help people apply their existing progr
 
 If you think about the OpenSCAD language as something similar to HTML, but for 3D modeling, you’d still have a need for various programs generating code in this language (similar to the plethora of HTML generators out there). There exist a number of tools for helping with OpenSCAD code generation from existing programming languages (python, ruby, C++, haskell, clojure off the top of my head) and there are tools offering Javascript interfaces for similar purposes (OpenJSCAD, CoffeeSCAD). Until we have a really good reason to do so in OpenSCAD proper, and a really good candidate for which language to support, I think it’s better to keep these things separate. 
 
+## User Interface
+
+### I'm not getting any menubar when running OpenSCAD in Ubuntu, how can I get it back?
+
+This seems to be caused by Ubuntu messing with Qt to move the menubar somewhere else (e.g. top of the screen).
+
+That problem hits other applications too, see https://bugs.launchpad.net/ubuntu/+source/appmenu-qt5/+bug/1307619
+
+There are two things that could help:
+
+* Set the `QT_QPA_PLATFORMTHEME` environment variable to an empty string (the default is probably appmenu-qt5) or simply run OpenSCAD with `QT_QPA_PLATFORMTHEME= openscad`
+* Remove the appmenu-qt5 package to globally disable menubar changes for all applications
+
+### Why are the error line numbers wrong?
+
+That is a limitation/bug in the current parser that handles `include<>` basically as copy&paste of content. In some cases it's possible to work around the issue by placing the `include<>` statements at the end of the file.
+
+When depending on libraries, it's recommended to use `use<>` instead which does not have that problem and also automatically inhibits any top-level geometry of that file (which might be there as demo for the library).
+
 ## Errors
 
 ### Why am I getting "no top level geometry to render"?
@@ -135,9 +154,3 @@ The easiest way to solve this type of issues is to highlight the objects using t
 **Importing broken STL files**
 
 See [Why is my imported STL file only showing up with F5 but not F6?](#why-is-my-imported-stl-file-only-showing-up-with-f5-but-not-f6))
-
-### Why are the error line numbers wrong?
-
-That is a limitation/bug in the current parser that handles `include<>` basically as copy&paste of content. In some cases it's possible to work around the issue by placing the `include<>` statements at the end of the file.
-
-When depending on libraries, it's recommended to use `use<>` instead which does not have that problem and also automatically inhibits any top-level geometry of that file (which might be there as demo for the library).
