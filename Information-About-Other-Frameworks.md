@@ -60,3 +60,19 @@ There are many existing frameworks that are helpful in identifying the goal. Som
 ## libQGLViewer
 
 * http://www.libqglviewer.com/
+
+## GamePlay
+
+* http://gameplay3d.org/
+
+## Horde3D
+
+* http://www.horde3d.org/
+
+## Mosra
+
+* http://mosra.cz/blog/index-en.php
+
+## OpenSceneGraph
+
+* http://openscenegraph.org/
