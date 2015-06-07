@@ -76,3 +76,7 @@ There are many existing frameworks that are helpful in identifying the goal. Som
 ## OpenSceneGraph
 
 * http://openscenegraph.org/
+
+## Qt3D 2.0 The FrameGraph
+
+* http://www.kdab.com/qt3d-2-0-framegraph/
