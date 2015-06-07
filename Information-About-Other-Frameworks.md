@@ -69,7 +69,7 @@ There are many existing frameworks that are helpful in identifying the goal. Som
 
 * http://www.horde3d.org/
 
-## Mosra
+## Magnum
 
 * http://mosra.cz/blog/index-en.php (freenode: #magnum-engine)
 
