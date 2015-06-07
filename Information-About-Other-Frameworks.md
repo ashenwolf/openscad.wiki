@@ -71,7 +71,7 @@ There are many existing frameworks that are helpful in identifying the goal. Som
 
 ## Mosra
 
-* http://mosra.cz/blog/index-en.php
+* http://mosra.cz/blog/index-en.php (freenode: #magnum-engine)
 
 ## OpenSceneGraph
 
