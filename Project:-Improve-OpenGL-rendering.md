@@ -27,6 +27,8 @@ Medium to High
 
 ## Additional information
 
+See https://github.com/openscad/openscad/wiki/Information-About-Other-Frameworks
+
 ### Related issues on Github
 
 * Speed up OpenGL 3d mesh drawing significantly by batching whole polyheda [#675](https://github.com/openscad/openscad/issues/675)
@@ -40,6 +42,3 @@ Medium to High
 * GUI object inspection (e.g. highlight bbox, size of imported STLs)
 * Pick object in 3D window and highlighting in the code
 * Pick object in the code and highlight in the 3D window
-
-# Links
-* http://www.cs.ubc.ca/labs/imager/tr/2014/CartelModeling/Cartel_website/
