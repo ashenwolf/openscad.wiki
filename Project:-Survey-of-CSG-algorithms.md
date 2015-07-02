@@ -45,6 +45,10 @@ Medium to High
 * Sebastian Steuer: [Methods for Polygonalization
 of a Constructive Solid Geometry Description in Web-based Rendering Environments](http://www.en.pms.ifi.lmu.de/publications/diplomarbeiten/Sebastian.Steuer/DA_Sebastian.Steuer.pdf)
 
+### Other papers
+
+* 3D Delaunay Triangulation on the GPU (http://www.comp.nus.edu.sg/~tants/gdel3d.html)
+
 ### Existing libraries or software
 * [Cork](https://github.com/gilbo/cork) - by Gilbert Bernstein
 * [Carve](https://code.google.com/p/carve) (see also pyPolyCSG)
