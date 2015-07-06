@@ -23,7 +23,9 @@ It needs investigating if that actual programming is required, or if the existin
 3. go though the wiki pages of the manual and adjust some of the
    text so it works nicely with some existing tool
 
-4. something else, we did not see yet...
+4. use a tool or write a script to scrape the HTML representation from Wikibooks
+
+5. something else, we did not see yet...
 
 Ideally that should run on Linux so it could be integrated into one of the automatic build servers (e.g. Travis). A manual solution that is just started now an then would also be a nice thing.
 
