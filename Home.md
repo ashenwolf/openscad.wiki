@@ -1,5 +1,6 @@
 Welcome to the OpenSCAD wiki!
-This is work in progress. Feel free to contribute!
+
+Below is the original OpenSCAD wiki. [[Read here|openscad-net-home]] for more info on the OpenSCAD.Net project.
 
 # Overview
 
